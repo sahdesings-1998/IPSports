@@ -14,9 +14,18 @@ export default function TestimonialCarousel({
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef(null);
+  const cardRefs = useRef([]);
 
-  const prev = () => setActiveIndex((i) => (i === 0 ? items.length - 1 : i - 1));
-  const next = () => setActiveIndex((i) => (i === items.length - 1 ? 0 : i + 1));
+  const scrollToCard = (idx) => {
+    setActiveIndex(idx);
+    const el = cardRefs.current[idx];
+    if (el && window.innerWidth < 768) {
+      el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  };
+
+  const prev = () => scrollToCard(activeIndex === 0 ? items.length - 1 : activeIndex - 1);
+  const next = () => scrollToCard(activeIndex === items.length - 1 ? 0 : activeIndex + 1);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -81,14 +90,17 @@ export default function TestimonialCarousel({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:gap-6 lg:gap-8 pb-4 md:pb-0 no-scrollbar">
           {items.map((item, idx) => {
             const isHighlighted = idx === activeIndex;
             return (
               <div
                 key={`${item.author}-${idx}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`testimonial-card p-7 sm:p-9 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                onClick={() => scrollToCard(idx)}
+                className={`testimonial-card w-[82vw] min-w-[230px] max-w-[360px] md:w-auto md:min-w-0 md:max-w-none shrink-0 snap-center p-6 sm:p-9 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                   isHighlighted
                     ? "bg-[#111111] text-white border-[#D7A67E] -translate-y-1 shadow-xl"
                     : "bg-white text-[#111111] border-black/10 hover:border-[#D7A67E]/60"

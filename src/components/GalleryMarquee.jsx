@@ -67,22 +67,23 @@ export default function GalleryMarquee() {
               </h2>
             </div>
             <p className="text-xs uppercase tracking-[0.2em] text-white/50">
-              Click any garment to inspect
+              <span className="md:hidden">Swipe &amp; tap to inspect →</span>
+              <span className="hidden md:inline">Click any garment to inspect</span>
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5 lg:gap-6 py-4">
+          <div className="flex md:grid md:grid-cols-3 lg:grid-cols-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 sm:gap-5 lg:gap-6 pb-4 md:py-4 no-scrollbar">
             {MARQUEE_IMAGES.map((item) => (
               <button
                 key={item.src}
                 type="button"
                 onClick={() => setSelected(item)}
-                className="gallery-parallax-card group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#111111] text-left cursor-pointer transition-colors duration-300 hover:border-[#D7A67E]/70"
+                className="gallery-parallax-card group relative w-[72vw] min-w-[205px] max-w-[260px] md:w-auto md:min-w-0 md:max-w-none shrink-0 snap-center aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#111111] text-left cursor-pointer transition-colors duration-300 hover:border-[#D7A67E]/70"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                  className="w-full h-full object-cover md:grayscale md:group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 sm:p-4">
                   <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-bold text-[#D7A67E]">

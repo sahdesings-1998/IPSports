@@ -73,7 +73,7 @@ export default function FabricTechSection() {
           </div>
 
           {/* Interactive 4-Principle Selector */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 min-[300px]:grid-cols-2 gap-3">
             {FABRIC_PRINCIPLES.map((p, idx) => {
               const active = idx === activePrinciple;
               return (

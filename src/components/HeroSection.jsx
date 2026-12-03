@@ -95,14 +95,14 @@ export default function HeroSection() {
           className="absolute inset-0 z-[45] flex flex-col justify-between pt-24 sm:pt-28 pb-8 px-4 sm:px-8 md:px-12 xl:px-16 pointer-events-none"
         >
           {/* Top Curtain Metadata */}
-          <div className="w-full max-w-[1680px] mx-auto flex items-center justify-between text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/60">
+          <div className="w-full max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[9px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white/60">
             <span>Bespoke Technical Teamwear</span>
             <span className="text-[#D7A67E]">Manchester · Own Factory</span>
           </div>
 
           {/* Centre Curtain Wordmark & Glowing Seam Dots */}
-          <div className="relative flex flex-col items-center justify-center gap-5 my-auto">
-            <div className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 text-[10px] sm:text-xs uppercase tracking-[0.22em] font-semibold">
+          <div className="relative flex flex-col items-center justify-center gap-4 sm:gap-5 my-auto">
+            <div className="px-3 sm:px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 text-[9px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] font-semibold text-center">
               <GradientText
                 colors={["#FFFFFF", "#D7A67E", "#F4D5B8", "#FFFFFF"]}
                 animationSpeed={6}
@@ -114,7 +114,7 @@ export default function HeroSection() {
 
             <div
               className="flex items-center justify-center font-black uppercase tracking-[-0.04em] leading-none text-white select-none"
-              style={{ fontSize: "clamp(3.4rem, 14vw, 13rem)" }}
+              style={{ fontSize: "clamp(2.5rem, 13.5vw, 13rem)" }}
             >
               <span ref={leftWordRef} className="inline-block will-change-transform">
                 IP
@@ -200,17 +200,17 @@ export default function HeroSection() {
         </div>
 
         {/* Center Stage: Massive Wordmark Behind Athlete Portrait */}
-        <div className="relative w-full max-w-[1680px] mx-auto my-auto flex items-center justify-center py-6 sm:py-0 min-h-[340px] sm:min-h-[460px] lg:min-h-[540px]">
+        <div className="relative w-full max-w-[1680px] mx-auto my-auto flex items-center justify-center py-6 sm:py-0 min-h-[280px] sm:min-h-[460px] lg:min-h-[540px]">
           <h1
             aria-label="IPSPORTS"
             className="relative z-10 w-full text-center font-black uppercase tracking-[-0.04em] leading-[0.82] text-[#D7A67E] select-none pointer-events-none"
-            style={{ fontSize: "clamp(3.6rem, 16.5vw, 16.5rem)" }}
+            style={{ fontSize: "clamp(2.75rem, 16vw, 16.5rem)" }}
           >
             IPSPORTS
           </h1>
 
           <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
-            <div className="relative h-[320px] sm:h-[440px] md:h-[520px] lg:h-[600px] aspect-[3/4] flex items-end justify-center">
+            <div className="relative h-[260px] sm:h-[440px] md:h-[520px] lg:h-[600px] aspect-[3/4] flex items-end justify-center">
               <img
                 src="/images/navy-kit-standing.png"
                 alt="Athlete wearing bespoke navy and gold IPSPORTS teamwear"

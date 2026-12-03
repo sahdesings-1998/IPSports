@@ -342,7 +342,7 @@ export default function EnquirySection() {
                     <label className="block text-xs uppercase tracking-[0.15em] text-white/70">
                       Estimated Budget
                     </label>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 min-[300px]:grid-cols-2 gap-2">
                       {BUDGET_TIERS.map((tier) => {
                         const active = form.budget === tier;
                         return (

@@ -66,19 +66,19 @@ export default function CapabilitiesSection() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:gap-6 lg:gap-8 pb-4 md:pb-0 no-scrollbar">
           {WHAT_WE_DO.map((service, idx) => (
             <SpotlightCard
               key={service.slug}
               spotlightColor="rgba(215, 166, 126, 0.24)"
-              className="cap-card group bg-white rounded-2xl border border-black/10 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#9E6B43]/50 shadow-sm"
+              className="cap-card group w-[82vw] min-w-[230px] max-w-[340px] md:w-auto md:min-w-0 md:max-w-none shrink-0 snap-center bg-white rounded-2xl border border-black/10 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-[#9E6B43]/50 shadow-sm"
             >
               <div>
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#111111]">
                   <img
                     src={service.image}
                     alt={service.alt}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                    className="w-full h-full object-cover md:grayscale md:group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#111111]/85 backdrop-blur-sm text-[10px] uppercase tracking-[0.2em] font-bold text-[#D7A67E]">
                     0{idx + 1}

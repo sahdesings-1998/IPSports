@@ -77,7 +77,7 @@ export default function Footer() {
       <div className="w-full max-w-[1680px] mx-auto px-6 md:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Left Brand Gradient Card */}
-          <div className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#1B1511] via-[#7A5336] to-[#D7A67E] p-7 sm:p-8 flex flex-col justify-between min-h-[300px] lg:min-h-[340px] text-white shadow-sm">
+          <div className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#1B1511] via-[#7A5336] to-[#D7A67E] p-5 sm:p-8 flex flex-col justify-between min-h-[280px] sm:min-h-[300px] lg:min-h-[340px] text-white shadow-sm">
             <div>
               <Link href="/" className="inline-flex items-center group">
                 <img
@@ -130,7 +130,7 @@ export default function Footer() {
           </div>
 
           {/* Right Light Neutral Card */}
-          <div className="lg:col-span-8 relative rounded-2xl bg-[#F3F3F3] p-7 sm:p-9 lg:p-10 flex flex-col justify-between min-h-[300px] lg:min-h-[340px]">
+          <div className="lg:col-span-8 relative rounded-2xl bg-[#F3F3F3] p-5 sm:p-9 lg:p-10 flex flex-col justify-between min-h-[280px] sm:min-h-[300px] lg:min-h-[340px]">
             {/* Floating Tilted Brand Icon Badge (Top Right) */}
             <div className="hidden sm:flex flex-col items-center absolute -top-4 right-8 md:right-12 pointer-events-none select-none">
               <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#D7A67E] to-[#9E6B43] shadow-lg border-2 border-white/80 rotate-12 flex items-center justify-center p-3">

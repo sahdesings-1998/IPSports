@@ -70,13 +70,13 @@ export default function ManufacturingBento() {
           {/* Left Light Neutral Statement Card */}
           <SpotlightCard
             spotlightColor="rgba(215, 166, 126, 0.22)"
-            className="bento-reveal lg:col-span-8 rounded-2xl bg-[#F3F3F3] p-7 sm:p-10 md:p-14 flex flex-col justify-between border border-black/5"
+            className="bento-reveal lg:col-span-8 rounded-2xl bg-[#F3F3F3] p-5 sm:p-10 md:p-14 flex flex-col justify-between border border-black/5"
           >
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <span className="inline-block text-xs uppercase tracking-[0.25em] font-bold text-[#9E6B43]">
                 Vertical Manufacturing
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl xl:text-[2.75rem] font-extrabold tracking-tight leading-[1.15] text-[#111111]">
+              <h2 className="text-xl sm:text-3xl md:text-4xl xl:text-[2.75rem] font-extrabold tracking-tight leading-[1.18] text-[#111111]">
                 From fabric selection to garment construction, we oversee every detail. As
                 one of the few UK sports apparel brands with its{" "}
                 <GradientText
@@ -124,7 +124,7 @@ export default function ManufacturingBento() {
               </h3>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 pt-8">
+            <div className="grid grid-cols-1 min-[300px]:grid-cols-2 gap-3.5 pt-8">
               {FACTORY_PILLARS.map((item) => (
                 <div
                   key={item.label}
