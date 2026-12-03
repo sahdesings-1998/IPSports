@@ -83,7 +83,7 @@ export default function GalleryMarquee() {
                 <img
                   src={item.src}
                   alt={item.alt}
-                  className="w-full h-full object-cover md:grayscale md:group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 sm:p-4">
                   <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-bold text-[#D7A67E]">

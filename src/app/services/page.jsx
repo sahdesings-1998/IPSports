@@ -97,7 +97,7 @@ export default function ServicesPage() {
                     <img
                       src={s.image}
                       alt={s.title}
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                     />
                   </div>
                   <div className="p-8 space-y-3">

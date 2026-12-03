@@ -78,7 +78,7 @@ export default function CapabilitiesSection() {
                   <img
                     src={service.image}
                     alt={service.alt}
-                    className="w-full h-full object-cover md:grayscale md:group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#111111]/85 backdrop-blur-sm text-[10px] uppercase tracking-[0.2em] font-bold text-[#D7A67E]">
                     0{idx + 1}
