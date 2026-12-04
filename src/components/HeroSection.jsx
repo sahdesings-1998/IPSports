@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HERO_DATA } from "@/data/ipsports";
+import { Download, Eye } from "lucide-react";
+import { CATALOG_BROCHURES, HERO_DATA } from "@/data/ipsports";
 import CircularText from "@/components/CircularText";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -202,6 +204,30 @@ export default function HeroSection() {
             alt="IPSPORTS"
             className="h-7 sm:h-9 md:h-11 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
           />
+        </div>
+
+        {/* Bottom-Right / Responsive 4-Brochure Download Bar in Hero */}
+        <div className="relative z-30 w-full max-w-[1680px] mx-auto mt-auto flex flex-col items-end gap-2.5 pb-1 sm:pb-2">
+          <div className="flex flex-wrap items-center justify-end gap-2 max-w-2xl">
+            {CATALOG_BROCHURES.map((b) => (
+              <a
+                key={b.id}
+                href={b.file}
+                download={b.fileName}
+                className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg bg-[#1B0D0B]/85 backdrop-blur-md border border-[#B77A53]/40 text-[#F7F3EF] text-[10px] sm:text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#D98252] hover:text-[#1B0D0B] hover:border-[#D98252] transition-all shadow-md"
+              >
+                <Download className="w-3 h-3 shrink-0" />
+                <span>{b.shortTitle}</span>
+              </a>
+            ))}
+            <Link
+              href="/catalog"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#D98252] to-[#F4A477] text-[#1B0D0B] text-[10px] sm:text-xs uppercase tracking-[0.14em] font-bold hover:brightness-110 transition-all shadow-md"
+            >
+              <Eye className="w-3 h-3 shrink-0" />
+              <span>View Catalog</span>
+            </Link>
+          </div>
         </div>
 
         <h1 aria-label="IPSPORTS" className="sr-only">

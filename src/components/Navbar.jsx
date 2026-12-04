@@ -32,46 +32,31 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
       <div className="w-full max-w-[1680px] mx-auto px-3 sm:px-6 md:px-10 xl:px-16 pt-3 sm:pt-4 flex items-center justify-between gap-2 sm:gap-3">
-        {/* Left Pill Container: Live Dot + Logo */}
+        {/* Left Pill Container: IP Sports Full Logo (Only Logo in Menu) */}
         <Link
           href="/"
-          className={`pointer-events-auto inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-lg border transition-all duration-300 group shrink-0 ${
+          className={`pointer-events-auto inline-flex items-center px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg border transition-all duration-300 group shrink-0 ${
             scrolled
               ? "bg-[#1B0D0B]/95 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
               : "bg-[#2A1512]/85 border-[#B77A53]/25 shadow-md backdrop-blur-md"
           }`}
         >
-          <span
-            className="w-2 h-2 rounded-full bg-[#D98252] animate-pulse shrink-0"
-            title="UK Manufacturing Active"
-          />
           <img
             src="/images/ip-logo-white.png"
             alt="IPSPORTS"
-            className="h-5 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            className="h-7 sm:h-9 md:h-10 lg:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
           />
         </Link>
 
-        {/* Center Pill Container: Icon Badge + Menu Items */}
+        {/* Center Pill Container: Menu Items */}
         <nav
           aria-label="Primary Navigation"
-          className={`pointer-events-auto hidden md:flex items-center gap-1 lg:gap-2 px-2.5 py-1.5 rounded-lg border transition-all duration-300 ${
+          className={`pointer-events-auto hidden md:flex items-center gap-1 lg:gap-2 px-3 py-2 rounded-lg border transition-all duration-300 ${
             scrolled
               ? "bg-[#1B0D0B]/95 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
               : "bg-[#2A1512]/85 border-[#B77A53]/25 shadow-md backdrop-blur-md"
           }`}
         >
-          <Link
-            href="/"
-            aria-label="IPSPORTS Home"
-            className="w-8 h-8 rounded-lg bg-[#1B0D0B] border border-[#B77A53]/25 flex items-center justify-center p-1.5 mr-1 shrink-0 hover:border-[#D98252] transition-colors"
-          >
-            <img
-              src="/images/ip-icon.png"
-              alt=""
-              className="w-full h-full object-contain"
-            />
-          </Link>
 
           {menuItems.map((item) => {
             const isActive =

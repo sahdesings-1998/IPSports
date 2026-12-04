@@ -29,7 +29,55 @@ export const NAV_LINKS = [
     ],
   },
   { label: "Fabrics", href: "/fabrics" },
+  { label: "Catalog", href: "/catalog" },
   { label: "Experience", href: "/experience" },
+];
+
+export const CATALOG_BROCHURES = [
+  {
+    id: "core-kit",
+    title: "Core Kit Brochure 2027",
+    shortTitle: "Core Kit 2027",
+    category: "All-Sport Range",
+    description:
+      "Complete custom sublimated matchday kits, trainingwear, bench coats, and club shop ranges.",
+    file: "/catalogs/ipsports-core-kit-brochure-2027.pdf",
+    fileName: "ipsports-core-kit-brochure-2027.pdf",
+    sourceUrl: "https://www.ipsports.uk/s/ipsports-range-brochure.pdf",
+  },
+  {
+    id: "rugby",
+    title: "Rugby Brochure 2027",
+    shortTitle: "Rugby 2027",
+    category: "Rugby Union & League",
+    description:
+      "Reinforced pro-fit rugby jerseys, contact tops, shorts, and touchline outerwear.",
+    file: "/catalogs/ipsports-rugby-brochure-2027.pdf",
+    fileName: "ipsports-rugby-brochure-2027.pdf",
+    sourceUrl: "https://www.ipsports.uk/s/ipsports-rugby-brochure-2027.pdf",
+  },
+  {
+    id: "cricket",
+    title: "Cricket Brochure 2027",
+    shortTitle: "Cricket 2027",
+    category: "Club & Academy Cricket",
+    description:
+      "Breathable match whites, coloured T20 kits, sweaters, and training apparel.",
+    file: "/catalogs/ipsports-cricket-brochure-2027.pdf",
+    fileName: "ipsports-cricket-brochure-2027.pdf",
+    sourceUrl: "https://www.ipsports.uk/s/ipsports-cricket-brochure-2027.pdf",
+  },
+  {
+    id: "hockey",
+    title: "Hockey Brochure 2027",
+    shortTitle: "Hockey 2027",
+    category: "Field & Club Hockey",
+    description:
+      "Lightweight sublimated shirts, skorts, shorts, socks, and warm-up layers.",
+    file: "/catalogs/ipsports-hockey-brochure-2027.pdf",
+    fileName: "ipsports-hockey-brochure-2027.pdf",
+    sourceUrl: "https://www.ipsports.uk/s/ipsports-hockey-brochure-2027.pdf",
+  },
 ];
 
 export const HERO_DATA = {
