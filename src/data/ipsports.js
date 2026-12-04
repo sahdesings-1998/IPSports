@@ -30,7 +30,67 @@ export const NAV_LINKS = [
   },
   { label: "Fabrics", href: "/fabrics" },
   { label: "Catalog", href: "/catalog" },
+  { label: "Shop", href: "/shop" },
   { label: "Experience", href: "/experience" },
+];
+
+export const SHOP_PRODUCTS = [
+  {
+    id: "subs-bench-bull",
+    name: "Subs Bench Bull Bobble Hat",
+    price: "£25.00",
+    style: "Charcoal, Orange & Teal Stripes",
+    image: "/images/shop/hat-bull.jpg",
+    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-bull-bobble-hat",
+  },
+  {
+    id: "subs-bench-bell",
+    name: "Subs Bench Bell Bobble Hat",
+    price: "£25.00",
+    style: "Light Blue & Burgundy Cuff",
+    image: "/images/shop/hat-bell.jpg",
+    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-bell-bobble-hat",
+  },
+  {
+    id: "subs-bench-silva",
+    name: "Subs Bench Silva Bobble Hat",
+    price: "£25.00",
+    style: "Light Blue & Pink Stripes",
+    image: "/images/shop/hat-silva.jpg",
+    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-silva-bobble-hat",
+  },
+  {
+    id: "subs-bench-wright",
+    name: "Subs Bench Wright Bobble Hat",
+    price: "£25.00",
+    style: "Orange Cable Knit & Black Cuff",
+    image: "/images/shop/hat-wright.jpg",
+    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-wright-bobble-hat",
+  },
+  {
+    id: "subs-bench-1999",
+    name: "Subs Bench 1999 Bobble Hat",
+    price: "£25.00",
+    style: "Navy, Yellow & Teal Stripes",
+    image: "/images/shop/hat-1999.jpg",
+    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-1999-bobble-hat",
+  },
+  {
+    id: "subs-bench-hibbitt",
+    name: "Subs Bench Hibbitt Bobble Hat",
+    price: "£25.00",
+    style: "Orange & Black Pattern",
+    image: "/images/shop/hat-hibbitt.jpg",
+    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-hibbitt-bobble-hat",
+  },
+  {
+    id: "subs-bench-mercer",
+    name: "Subs Bench Mercer Bobble Hat",
+    price: "£25.00",
+    style: "Black & Red Stripes",
+    image: "/images/shop/hat-mercer.jpg",
+    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-mercer-bobble-hat",
+  },
 ];
 
 export const CATALOG_BROCHURES = [

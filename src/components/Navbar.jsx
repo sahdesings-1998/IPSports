@@ -30,17 +30,16 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-      <div className="w-full max-w-[1680px] mx-auto px-3 sm:px-6 md:px-10 xl:px-16 pt-3 sm:pt-4 flex items-center justify-between gap-2 sm:gap-3">
-        {/* Left Pill Container: IP Sports Full Logo (Only Logo in Menu) */}
-        <Link
-          href="/"
-          className={`pointer-events-auto inline-flex items-center px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg border transition-all duration-300 group shrink-0 ${
-            scrolled
-              ? "bg-[#1B0D0B]/95 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
-              : "bg-[#2A1512]/85 border-[#B77A53]/25 shadow-md backdrop-blur-md"
-          }`}
-        >
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 w-full border-b transition-all duration-300 ${
+        scrolled
+          ? "bg-[#1B0D0B]/95 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
+          : "bg-[#1B0D0B]/85 border-[#B77A53]/20 backdrop-blur-md"
+      }`}
+    >
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 md:px-10 xl:px-16 h-16 sm:h-20 flex items-center justify-between gap-4">
+        {/* Left: IP Sports Full Logo */}
+        <Link href="/" className="inline-flex items-center group shrink-0">
           <img
             src="/images/ip-logo-white.png"
             alt="IPSPORTS"
@@ -48,14 +47,10 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Center Pill Container: Menu Items */}
+        {/* Center: Full-Width Menu Items */}
         <nav
           aria-label="Primary Navigation"
-          className={`pointer-events-auto hidden md:flex items-center gap-1 lg:gap-2 px-3 py-2 rounded-lg border transition-all duration-300 ${
-            scrolled
-              ? "bg-[#1B0D0B]/95 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
-              : "bg-[#2A1512]/85 border-[#B77A53]/25 shadow-md backdrop-blur-md"
-          }`}
+          className="hidden md:flex items-center gap-1 lg:gap-2"
         >
 
           {menuItems.map((item) => {

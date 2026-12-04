@@ -74,7 +74,7 @@ export default function HeroSection() {
 
   return (
     <section ref={sectionRef} className="relative h-[220vh] w-full bg-[#1B0D0B]">
-      <div className="sticky top-0 h-screen min-h-[600px] w-full bg-[#1B0D0B] text-[#F7F3EF] overflow-hidden pt-20 sm:pt-24 pb-6 sm:pb-10 px-4 sm:px-8 md:px-12 xl:px-16 flex flex-col justify-between">
+      <div className="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] min-h-[520px] w-full bg-[#1B0D0B] text-[#F7F3EF] overflow-hidden pt-4 sm:pt-6 pb-6 sm:pb-10 px-4 sm:px-8 md:px-12 xl:px-16 flex flex-col justify-between">
         {/* Only Visual Background: Full-Bleed Responsive Hero Video (No Overlay) */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <video
@@ -125,7 +125,7 @@ export default function HeroSection() {
         {/* Curtain Front Layer (Visible while hero begins closed) */}
         <div
           ref={curtainOverlayRef}
-          className="absolute inset-0 z-[45] flex flex-col justify-between pt-20 sm:pt-24 pb-8 px-4 sm:px-8 md:px-12 xl:px-16 pointer-events-none"
+          className="absolute inset-0 z-[45] flex flex-col justify-between pt-4 sm:pt-6 pb-8 px-4 sm:px-8 md:px-12 xl:px-16 pointer-events-none"
         >
           <div className="w-full max-w-[1680px] mx-auto flex items-center justify-end pt-2 sm:pt-4">
             <img
