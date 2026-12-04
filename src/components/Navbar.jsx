@@ -3,13 +3,15 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, ShoppingBag } from "lucide-react";
 import { NAV_LINKS } from "@/data/ipsports";
 import { useEnquiryModal } from "@/components/EnquiryModalProvider";
+import { useCart } from "@/components/CartProvider";
 
 export default function Navbar() {
   const pathname = usePathname();
   const { openEnquiry } = useEnquiryModal();
+  const { totalCount } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -125,8 +127,21 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Pill Container: Enquire CTA + Mobile Toggle */}
+        {/* Right: Cart Icon + Enquire CTA + Mobile Toggle */}
         <div className="pointer-events-auto flex items-center gap-2 shrink-0">
+          <Link
+            href="/cart"
+            aria-label="Shopping Cart"
+            className="relative p-2.5 rounded-lg bg-[#2A1512]/90 border border-[#B77A53]/30 text-[#F7F3EF] hover:text-[#F4A477] hover:border-[#D98252] transition-colors"
+          >
+            <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
+            {totalCount > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#D98252] text-[#1B0D0B] text-[10px] font-extrabold flex items-center justify-center">
+                {totalCount}
+              </span>
+            )}
+          </Link>
+
           <button
             type="button"
             onClick={() => openEnquiry()}

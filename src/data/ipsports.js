@@ -37,59 +37,80 @@ export const NAV_LINKS = [
 export const SHOP_PRODUCTS = [
   {
     id: "subs-bench-bull",
+    slug: "subs-bench-bull-bobble-hat",
     name: "Subs Bench Bull Bobble Hat",
     price: "£25.00",
+    priceNumber: 25,
     style: "Charcoal, Orange & Teal Stripes",
+    description:
+      "100% pure new wool bobble hat knitted for cold matchday touchlines. Features a charcoal crown with vibrant orange and teal stripes and ribbed turn-up cuff.",
     image: "/images/shop/hat-bull.jpg",
-    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-bull-bobble-hat",
   },
   {
     id: "subs-bench-bell",
+    slug: "subs-bench-bell-bobble-hat",
     name: "Subs Bench Bell Bobble Hat",
     price: "£25.00",
+    priceNumber: 25,
     style: "Light Blue & Burgundy Cuff",
+    description:
+      "100% pure new wool bobble hat in light blue with a deep burgundy turn-up cuff and matching pom-pom. UK stock ready for immediate dispatch.",
     image: "/images/shop/hat-bell.jpg",
-    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-bell-bobble-hat",
   },
   {
     id: "subs-bench-silva",
+    slug: "subs-bench-silva-bobble-hat",
     name: "Subs Bench Silva Bobble Hat",
     price: "£25.00",
+    priceNumber: 25,
     style: "Light Blue & Pink Stripes",
+    description:
+      "100% pure new wool bobble hat pairing light blue knit with crisp pink contrast stripes and a cosy ribbed cuff for winter pitchside wear.",
     image: "/images/shop/hat-silva.jpg",
-    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-silva-bobble-hat",
   },
   {
     id: "subs-bench-wright",
+    slug: "subs-bench-wright-bobble-hat",
     name: "Subs Bench Wright Bobble Hat",
     price: "£25.00",
+    priceNumber: 25,
     style: "Orange Cable Knit & Black Cuff",
+    description:
+      "100% pure new wool heavy cable-knit bobble hat in bold orange with a contrast black cuff. Built for warmth and durability on cold touchlines.",
     image: "/images/shop/hat-wright.jpg",
-    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-wright-bobble-hat",
   },
   {
     id: "subs-bench-1999",
+    slug: "subs-bench-1999-bobble-hat",
     name: "Subs Bench 1999 Bobble Hat",
     price: "£25.00",
+    priceNumber: 25,
     style: "Navy, Yellow & Teal Stripes",
+    description:
+      "100% pure new wool retro-inspired bobble hat in navy, yellow, and teal stripes. Held in UK stock for fast club and individual delivery.",
     image: "/images/shop/hat-1999.jpg",
-    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-1999-bobble-hat",
   },
   {
     id: "subs-bench-hibbitt",
+    slug: "subs-bench-hibbitt-bobble-hat",
     name: "Subs Bench Hibbitt Bobble Hat",
     price: "£25.00",
+    priceNumber: 25,
     style: "Orange & Black Pattern",
+    description:
+      "100% pure new wool patterned bobble hat in classic orange and black. Soft ribbed fit engineered for cold matchdays and training sessions.",
     image: "/images/shop/hat-hibbitt.jpg",
-    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-hibbitt-bobble-hat",
   },
   {
     id: "subs-bench-mercer",
+    slug: "subs-bench-mercer-bobble-hat",
     name: "Subs Bench Mercer Bobble Hat",
     price: "£25.00",
+    priceNumber: 25,
     style: "Black & Red Stripes",
+    description:
+      "100% pure new wool bobble hat featuring a black knit base with bold red stripes and a structured turn-up cuff.",
     image: "/images/shop/hat-mercer.jpg",
-    href: "https://www.ipsports.uk/subsbench-shop/p/subs-bench-mercer-bobble-hat",
   },
 ];
 
