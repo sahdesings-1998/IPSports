@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { HERO_DATA } from "@/data/ipsports";
 import GradientText from "@/components/GradientText";
 import SpotlightCard from "@/components/SpotlightCard";
+import { useEnquiryModal } from "@/components/EnquiryModalProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,6 +21,7 @@ const FACTORY_PILLARS = [
 
 export default function ManufacturingBento() {
   const sectionRef = useRef(null);
+  const { openEnquiry } = useEnquiryModal();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -56,13 +58,14 @@ export default function ManufacturingBento() {
               {HERO_DATA.callout}
             </p>
           </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D7A67E] text-[#050505] text-[11px] uppercase tracking-[0.18em] font-bold hover:bg-[#e5bc9a] active:scale-95 transition-all shrink-0"
+          <button
+            type="button"
+            onClick={() => openEnquiry({ garments: ["Matchday Kits", "Full Club Shop"] })}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D7A67E] text-[#050505] text-[11px] uppercase tracking-[0.18em] font-bold hover:bg-[#e5bc9a] active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <span>Get Your Free Mockup</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          </button>
         </div>
 
         {/* Two-Card Asymmetric Bento (Footer-Inspired) */}

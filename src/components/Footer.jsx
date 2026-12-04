@@ -16,6 +16,7 @@ const NAV_COL_1 = [
 
 const NAV_COL_2 = [
   { label: "Fabrics", href: "/fabrics" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Experience", href: "/experience" },
   { label: "Enquire", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },

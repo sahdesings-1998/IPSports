@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { NAV_LINKS } from "@/data/ipsports";
+import { useEnquiryModal } from "@/components/EnquiryModalProvider";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { openEnquiry } = useEnquiryModal();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -145,12 +147,13 @@ export default function Navbar() {
 
         {/* Right Pill Container: Enquire CTA + Mobile Toggle */}
         <div className="pointer-events-auto flex items-center gap-2 shrink-0">
-          <Link
-            href="/contact"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold shadow-md transition-all duration-200 hover:scale-[1.02] hover:bg-[#e5bc9a] active:scale-95"
+          <button
+            type="button"
+            onClick={() => openEnquiry()}
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold shadow-md transition-all duration-200 hover:scale-[1.02] hover:bg-[#e5bc9a] active:scale-95 cursor-pointer"
           >
             Enquire
-          </Link>
+          </button>
 
           <button
             type="button"
@@ -206,12 +209,16 @@ export default function Navbar() {
           })}
 
           <div className="pt-2 border-t border-white/10">
-            <Link
-              href="/contact"
-              className="block w-full text-center px-5 py-3 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openEnquiry();
+              }}
+              className="block w-full text-center px-5 py-3 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold cursor-pointer"
             >
               Enquire
-            </Link>
+            </button>
           </div>
         </div>
       )}

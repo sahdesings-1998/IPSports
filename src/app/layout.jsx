@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LenisProvider from "@/components/LenisProvider";
+import EnquiryModalProvider from "@/components/EnquiryModalProvider";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -25,9 +26,11 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${jakarta.variable} antialiased`}>
       <body className="min-h-screen flex flex-col bg-[#050505] text-white font-sans selection:bg-[#D7A67E] selection:text-[#050505]">
         <LenisProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <EnquiryModalProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </EnquiryModalProvider>
         </LenisProvider>
       </body>
     </html>

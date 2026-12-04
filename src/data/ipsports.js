@@ -26,6 +26,7 @@ export const NAV_LINKS = [
     ],
   },
   { label: "Fabrics", href: "/fabrics" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Experience", href: "/experience" },
 ];
 
@@ -37,6 +38,8 @@ export const HERO_DATA = {
   callout: "Clubs: ask us about a free mockup and a free online club shop for your club.",
   statement:
     "From fabric selection to garment construction, we oversee every detail. As one of the few UK sports apparel brands with its own manufacturing facility, we deliver reliability that sets new industry standards.",
+  video: "/videos/hero.webm",
+  videoPoster: "/images/hero-tennis-sunset.jpg",
   cards: [
     {
       label: "DEVELOP",
@@ -286,28 +289,95 @@ export const PRODUCTION_TESTIMONIALS = [
 
 export const CASE_STUDIES = [
   {
+    slug: "widnes-town-fc-official-teamwear-partner",
     id: "widnes-town-fc",
     title: "Widnes Town FC — Official Teamwear Partner",
-    subtitle: "Full Club Kit & Online Club Shop",
+    shortTitle: "Widnes Town FC",
+    subtitle: "Official Teamwear Partner · November 2026",
+    intro:
+      "IPSPORTS was announced as Widnes Town FC’s official teamwear partner in November 2026.",
+    sectionHeading: "The partnership started with the club's bench coats.",
     summary:
-      "Official teamwear partnership delivering bespoke Pantone-matched matchday kits, training wear, and a dedicated online club shop for players and supporters.",
+      "They are long hooded coats with a sherpa lining. Each coat has the club crest embroidered on it. It also has an IP Sports zip puller and cuffs you can adjust. They were made for cold matchdays on the touchline. IPSPORTS also sponsored the club's first home game at the Warrington Rylands ground. IPSPORTS and Subsbench Group are jointly sponsoring the club’s subs jackets this season.",
     image: "/images/exp-widnes.jpg",
+    heroImage: "/images/widnes-bench-coat.jpg",
+    gallery: [
+      { src: "/images/widnes-bench-coat.jpg", alt: "Black Widnes Town FC bench coats with embroidered club logo" },
+      { src: "/images/widnes-coat-1.jpg", alt: "Widnes Town FC bench coat detail" },
+      { src: "/images/widnes-coat-2.jpg", alt: "Widnes Town FC touchline coat" },
+      { src: "/images/widnes-coat-3.jpg", alt: "Widnes Town FC embroidered crest & zip puller" },
+    ],
     highlights: [
-      "Custom Pantone-matched sublimation",
-      "Full matchday & training range",
-      "Dedicated online club shop",
+      "Long hooded bench coats with sherpa lining",
+      "Embroidered club crest & custom IPSPORTS zip puller",
+      "Joint sponsorship with Subsbench Group",
     ],
   },
   {
+    slug: "the-wolves-report",
+    id: "the-wolves-report",
+    title: "The Wolves Report",
+    shortTitle: "The Wolves Report",
+    subtitle: "Content Creators Cup 2026 · Wolves Foundation",
+    intro:
+      "IPSPORTS made the shirts for The Wolves Report at the Content Creators Cup 2026, a charity football event in aid of Wolves Foundation.",
+    sectionHeading: "New shirts for the defending champions.",
+    summary:
+      "The Wolves Report is a Wolves fan podcast hosted by Ryan Leister, who also manages the team. Going into the 2026 Content Creators Cup as defending champions, the team wanted a shirt of their own for the day, with their sponsors on it. We produced a white shirt with a black polo collar and old gold trim, the podcast's badge on the chest and IPSPORTS alongside it. Edwards & Co sit across the front, with ACT Solutions on the back above the squad numbers, and They Wore The Shirt and newhomes on the sleeves. Seven creator teams took part at Compton Training Ground on 26 September 2026, raising money for Wolves Foundation. The Wolves Report won the cup again, making it two years in a row.",
+    image: "/images/wolves-team.jpg",
+    heroImage: "/images/wolves-team.jpg",
+    gallery: [
+      { src: "/images/wolves-shirt-front.jpg", alt: "The Wolves Report shirt front with Edwards & Co sponsor" },
+      { src: "/images/wolves-shirt-back.jpg", alt: "The Wolves Report shirt back with ACT Solutions & squad numbers" },
+      { src: "/images/wolves-shirt-sleeves.jpg", alt: "The Wolves Report sleeve sponsor detail" },
+      { src: "/images/wolves-unpacking.jpg", alt: "Unpacking The Wolves Report matchday shirts" },
+    ],
+    highlights: [
+      "White shirt with black polo collar & old gold trim",
+      "Full front, back, and sleeve sponsor sublimation",
+      "Back-to-back Content Creators Cup champions for Wolves Foundation",
+    ],
+  },
+  {
+    slug: "ogp-wolves",
     id: "ogp-wolves",
     title: "OGP - Wolves",
-    subtitle: "150th Anniversary Tribute Shirt",
-    summary:
+    shortTitle: "OGP Wolves",
+    subtitle: "150th Anniversary Tribute Shirt · Compton Care",
+    intro:
       "A limited-edition 150th anniversary tribute shirt for Old Gold Pack, the Wolves supporters’ group behind the fan displays at Molineux. Designed by fans, made by us, with 60% of net proceeds going to Compton Care.",
+    sectionHeading:
+      "We turned a fan-led idea into a finished shirt worthy of the club’s 150th year: classic in spirit, modern in fit.",
+    summary:
+      "Old Gold Pack came to us with a clear vision and a lot of heart. We worked with them from first sketches through sampling to production, developing a tonal old gold stripe, contrast black collar and cuffs, and an embroidered anniversary crest carrying the city’s motto. The result is a retro football fit with premium finishing throughout, produced as a limited run and sold through OGP’s own shop to raise money for a local charity and fund future displays at Molineux.",
     image: "/images/bespoke-steps-jersey.jpg",
+    heroImage: "/images/bespoke-steps-jersey.jpg",
+    gallery: [
+      { src: "/images/ogp-jersey-wall.jpg", alt: "OGP Wolves commemorative shirt on memorabilia wall" },
+      { src: "/images/ogp-crest-closeup.jpg", alt: "Embroidered 150th anniversary crest" },
+      { src: "/images/ogp-detail.jpg", alt: "OGP Wolves collar and fabric detail" },
+      { src: "/images/enquire-jacket.jpg", alt: "Old gold and black bespoke sportswear" },
+    ],
+    quotes: [
+      {
+        quote:
+          "From the first conversation through to the finished product, working with IPSports was a genuinely smooth and professional experience.",
+        author: "Ryan Leister - OGP",
+      },
+      {
+        quote:
+          "They took our design specifications and delivered football shirts that matched them exactly, no compromises, no surprises, just precise execution.",
+        author: "Ryan Leister - OGP",
+      },
+      {
+        quote:
+          "The quality of the end product is outstanding. The shirts look and feel premium, with excellent attention to detail throughout.",
+        author: "Ryan Leister - OGP",
+      },
+    ],
     highlights: [
-      "150th Anniversary commemorative crest",
-      "Designed by fans, manufactured by IPSPORTS",
+      "Tonal old gold stripe & contrast black collar and cuffs",
+      "Embroidered 150th anniversary crest",
       "60% of net proceeds supporting Compton Care",
     ],
   },

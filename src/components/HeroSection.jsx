@@ -77,6 +77,18 @@ export default function HeroSection() {
   return (
     <section ref={sectionRef} className="relative h-[220vh] w-full bg-[#F7F6F4]">
       <div className="sticky top-0 min-h-screen w-full bg-[#F7F6F4] text-[#111111] overflow-hidden pt-24 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-8 md:px-12 xl:px-16 flex flex-col justify-between">
+        {/* Authentic IPSPORTS Hero Video Background */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={HERO_DATA.videoPoster}
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+        >
+          <source src={HERO_DATA.video} type="video/webm" />
+        </video>
         {/* Two Solid Reveal Panels (meet in the centre initially, open on scroll) */}
         <div
           ref={leftPanelRef}
@@ -236,11 +248,16 @@ export default function HeroSection() {
             onClick={scrollToShowcase}
             className="group relative w-full sm:w-[240px] md:w-[270px] aspect-[16/9] rounded-xl overflow-hidden border border-black/10 bg-[#111111] shadow-lg cursor-pointer text-left"
           >
-            <img
-              src="/images/hero-tennis-sunset.jpg"
-              alt="IPSPORTS technical polo showcase"
-              className="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
-            />
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={HERO_DATA.videoPoster}
+              className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
+            >
+              <source src={HERO_DATA.video} type="video/webm" />
+            </video>
             <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
               <span className="w-11 h-11 rounded-full bg-[#D7A67E] text-[#050505] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
                 <Play className="w-4 h-4 fill-current ml-0.5" />
