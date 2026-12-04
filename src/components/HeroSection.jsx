@@ -74,7 +74,7 @@ export default function HeroSection() {
 
   return (
     <section ref={sectionRef} className="relative h-[220vh] w-full bg-[#1B0D0B]">
-      <div className="sticky top-16 sm:top-20 h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-5rem)] min-h-[520px] w-full bg-[#1B0D0B] text-[#F7F3EF] overflow-hidden pt-4 sm:pt-6 pb-6 sm:pb-10 px-4 sm:px-8 md:px-12 xl:px-16 flex flex-col justify-between">
+      <div className="sticky top-20 sm:top-24 h-[calc(100dvh-5rem)] sm:h-[calc(100dvh-6rem)] min-h-[520px] w-full bg-[#1B0D0B] text-[#F7F3EF] overflow-hidden pt-4 sm:pt-6 pb-6 sm:pb-10 px-4 sm:px-8 md:px-12 xl:px-16 flex flex-col justify-between">
         {/* Only Visual Background: Full-Bleed Responsive Hero Video (No Overlay) */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <video
@@ -131,7 +131,7 @@ export default function HeroSection() {
             <img
               src="/images/ip-logo-white.png"
               alt="IPSPORTS"
-              className="h-7 sm:h-9 md:h-11 w-auto object-contain opacity-90"
+              className="h-10 sm:h-14 md:h-16 lg:h-20 w-auto object-contain opacity-90"
             />
           </div>
 
@@ -202,7 +202,7 @@ export default function HeroSection() {
           <img
             src="/images/ip-logo-white.png"
             alt="IPSPORTS"
-            className="h-7 sm:h-9 md:h-11 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
+            className="h-10 sm:h-14 md:h-16 lg:h-20 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
           />
         </div>
 

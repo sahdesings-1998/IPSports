@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Mail, ShoppingBag } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { SHOP_PRODUCTS } from "@/data/ipsports";
 import EnquirySection from "@/components/EnquirySection";
 import GradientText from "@/components/GradientText";
@@ -16,34 +16,24 @@ export default function ShopPage() {
     <>
       {/* Hero Header */}
       <section className="pt-28 sm:pt-36 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-espresso-glow text-[#F7F3EF] border-b border-[#B77A53]/20">
-        <div className="w-full max-w-[1680px] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-5">
-            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#F4A477] block">
-              Subsbench Shop
-            </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight max-w-4xl">
-              <GradientText
-                colors={["#F7F3EF", "#F4A477", "#D98252", "#F7F3EF"]}
-                animationSpeed={8}
-                variant="linear"
-              >
-                Subs Bench Bobble Hats
-              </GradientText>
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-[#F7F3EF]/80 font-light max-w-2xl leading-relaxed">
-              100% pure new wool bobble hats, made for cold touchlines. Seven styles, and
-              the stock is here in the UK ready to go. Buying for a shop or club? Trade
-              prices are available — see below.
-            </p>
-          </div>
-
-          <Link
-            href="/cart"
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-[#2A1512] border border-[#B77A53]/40 text-[#F7F3EF] text-xs uppercase tracking-[0.2em] font-bold hover:border-[#D98252] hover:text-[#F4A477] transition-colors self-start lg:self-auto shrink-0"
-          >
-            <ShoppingBag className="w-4 h-4 text-[#D98252]" />
-            <span>View Cart</span>
-          </Link>
+        <div className="w-full max-w-[1680px] mx-auto space-y-5">
+          <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#F4A477] block">
+            Subsbench Shop
+          </span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight max-w-4xl">
+            <GradientText
+              colors={["#F7F3EF", "#F4A477", "#D98252", "#F7F3EF"]}
+              animationSpeed={8}
+              variant="linear"
+            >
+              Subs Bench Bobble Hats
+            </GradientText>
+          </h1>
+          <p className="text-base sm:text-lg md:text-xl text-[#F7F3EF]/80 font-light max-w-2xl leading-relaxed">
+            100% pure new wool bobble hats, made for cold touchlines. Seven styles, and
+            the stock is here in the UK ready to go. Buying for a shop or club? Trade
+            prices are available — see below.
+          </p>
         </div>
       </section>
 

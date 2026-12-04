@@ -39,13 +39,13 @@ export default function Navbar() {
           : "bg-gradient-to-r from-[#1B0D0B]/88 via-[#2A1512]/88 to-[#54271D]/75 border-[#B77A53]/20 backdrop-blur-md"
       }`}
     >
-      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 md:px-10 xl:px-16 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 md:px-10 xl:px-16 h-20 sm:h-24 flex items-center justify-between gap-4">
         {/* Left: IP Sports Full Logo */}
         <Link href="/" className="inline-flex items-center group shrink-0">
           <img
             src="/images/ip-logo-white.png"
             alt="IPSPORTS"
-            className="h-7 sm:h-9 md:h-10 lg:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            className="h-10 sm:h-12 md:h-14 lg:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
           />
         </Link>
 
