@@ -1,6 +1,7 @@
 import Link from "next/link";
 import EnquirySection from "@/components/EnquirySection";
-import Reveal from "@/components/Reveal";
+import GradientText from "@/components/GradientText";
+import SpotlightCard from "@/components/SpotlightCard";
 import { ArrowRight } from "lucide-react";
 
 export const metadata = {
@@ -21,16 +22,24 @@ const ABOUT_GALLERY = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 px-6 md:px-12 xl:px-16 bg-[#050505] border-b border-white/10 overflow-hidden">
+      {/* Light Editorial Hero */}
+      <section className="pt-28 sm:pt-32 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F6F4] text-[#111111]">
         <div className="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E]">
+            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#9E6B43] block">
               Manchester, UK
             </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white">
-              Our story
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight">
+              <GradientText
+                colors={["#111111", "#9E6B43", "#111111"]}
+                animationSpeed={8}
+                variant="linear"
+                followPointer
+              >
+                Our story
+              </GradientText>
             </h1>
-            <p className="text-lg md:text-xl text-white/80 font-light leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg md:text-xl text-neutral-700 font-light leading-relaxed max-w-2xl">
               Since 2022, we&rsquo;ve pursued one goal to create the finest sportswear for
               athletes at every level. Based in Manchester, our team brings decades of
               expertise to revolutionise performance textiles and redefine athletic apparel.
@@ -38,7 +47,7 @@ export default function AboutPage() {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold transition-transform duration-200 hover:scale-[1.02] hover:bg-[#e5bc9a]"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#111111] hover:text-white transition-all"
               >
                 <span>ENQUIRE NOW</span>
                 <ArrowRight className="w-4 h-4" />
@@ -47,7 +56,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="aspect-[4/5] rounded-lg overflow-hidden border border-white/10 bg-[#111111]">
+            <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-black/10 bg-white shadow-sm">
               <img
                 src="/images/about-memorabilia.jpg"
                 alt="Yellow and black commemorative football jersey memorabilia display"
@@ -58,9 +67,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#0B0B0B] py-20 md:py-28 px-6 md:px-12 xl:px-16 border-b border-white/10">
+      {/* Dark Experience & Gallery */}
+      <section className="bg-[#050505] text-white py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
         <div className="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <Reveal className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-6">
             <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E]">
               Our experience
             </span>
@@ -76,18 +86,18 @@ export default function AboutPage() {
             </p>
             <Link
               href="/experience"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm glass-border bg-white/5 text-white text-xs uppercase tracking-[0.2em] font-bold hover:border-[#D7A67E] hover:text-[#D7A67E] transition-colors"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#e5bc9a] transition-all"
             >
               <span>CASE STUDIES</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </Reveal>
+          </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-4">
             {ABOUT_GALLERY.map((img) => (
               <div
                 key={img.src}
-                className="aspect-[3/4] rounded-sm overflow-hidden border border-white/10 bg-[#111111] group"
+                className="aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#111111] group"
               >
                 <img
                   src={img.src}
@@ -100,37 +110,59 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#050505] py-20 md:py-28 px-6 md:px-12 xl:px-16">
-        <Reveal className="w-full max-w-[1280px] mx-auto space-y-6">
-          <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E]">
-            Vertical Control
-          </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight text-white">
-            The IPSPORTS Difference
-          </h2>
-          <p className="text-base md:text-lg text-white/80 font-light leading-relaxed">
-            Consistency drives everything we do. We understand that athletes need
-            performance apparel they can trust, therefore we have partnered with our
-            established group manufacturing facilities in China. This gives us complete
-            control over every production stage, ensuring unmatched quality and
-            consistency.
-          </p>
-          <p className="text-base md:text-lg text-white/80 font-light leading-relaxed">
-            From fabric selection to garment construction, we oversee every detail. As one
-            of the few UK sports apparel brands with its own manufacturing facility, we
-            deliver reliability that sets new industry standards. That&rsquo;s the
-            IPsports difference.
-          </p>
-          <div className="pt-4">
-            <Link
-              href="/services/innovation"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold transition-transform duration-200 hover:scale-[1.02] hover:bg-[#e5bc9a]"
-            >
-              <span>INNOVATION</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+      {/* Warm Cream Difference Bento */}
+      <section className="bg-[#EBE6DF] text-[#111111] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
+        <div className="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <SpotlightCard
+            spotlightColor="rgba(215, 166, 126, 0.24)"
+            className="lg:col-span-8 rounded-2xl bg-white border border-black/10 p-7 sm:p-10 md:p-14 space-y-5 shadow-sm"
+          >
+            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#9E6B43] block">
+              Vertical Control
+            </span>
+            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
+              The IPSPORTS Difference
+            </h2>
+            <p className="text-base md:text-lg text-neutral-700 font-light leading-relaxed">
+              Consistency drives everything we do. We understand that athletes need
+              performance apparel they can trust, therefore we have partnered with our
+              established group manufacturing facilities in China. This gives us complete
+              control over every production stage, ensuring unmatched quality and
+              consistency.
+            </p>
+            <p className="text-base md:text-lg text-neutral-700 font-light leading-relaxed">
+              From fabric selection to garment construction, we oversee every detail. As
+              one of the few UK sports apparel brands with its own manufacturing facility,
+              we deliver reliability that sets new industry standards. That&rsquo;s the
+              IPsports difference.
+            </p>
+          </SpotlightCard>
+
+          <div className="lg:col-span-4 relative rounded-2xl bg-gradient-to-br from-[#1B1511] via-[#7A5336] to-[#D7A67E] p-7 sm:p-10 text-white flex flex-col justify-between">
+            <div className="hidden sm:flex absolute -top-4 right-7 w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D7A67E] to-[#9E6B43] border-2 border-white/80 rotate-12 items-center justify-center p-2.5 shadow-lg">
+              <img
+                src="/images/ip-icon.png"
+                alt=""
+                className="w-full h-full object-contain -rotate-6"
+              />
+            </div>
+            <div className="space-y-2">
+              <span className="text-xs uppercase tracking-[0.2em] text-white/75 font-semibold">
+                Explore R&amp;D
+              </span>
+              <h3 className="text-2xl font-bold">Performance Engineering</h3>
+            </div>
+            <div className="pt-8">
+              <Link
+                href="/services/innovation"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-white text-[#050505] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#F4D5B8] transition-all"
+              >
+                <span>INNOVATION</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       <EnquirySection />

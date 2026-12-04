@@ -1,3 +1,5 @@
+import GradientText from "@/components/GradientText";
+
 export const metadata = {
   title: "Privacy Policy | IPSPORTS",
   description: "IPSports Privacy & Cookie Policy.",
@@ -60,16 +62,23 @@ const POLICY_SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <section className="pt-32 pb-24 md:pt-40 px-6 md:px-12 xl:px-16 bg-[#050505]">
+    <section className="pt-28 sm:pt-32 pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F6F4] text-[#111111]">
       <div className="w-full max-w-5xl mx-auto space-y-10">
-        <div className="space-y-4 border-b border-white/10 pb-8">
-          <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E]">
+        <div className="space-y-4 border-b border-black/10 pb-8">
+          <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#9E6B43] block">
             Legal
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tight text-white">
-            Privacy Policy
+          <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tight">
+            <GradientText
+              colors={["#111111", "#9E6B43", "#111111"]}
+              animationSpeed={8}
+              variant="linear"
+              followPointer
+            >
+              Privacy Policy
+            </GradientText>
           </h1>
-          <p className="text-base text-white/75 font-light leading-relaxed">
+          <p className="text-base text-neutral-700 font-light leading-relaxed">
             IPSports Privacy &amp; Cookie Policy — This Privacy &amp; Cookie Policy explains
             how IPSports (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) collects,
             uses, stores, and protects your personal information when you visit our
@@ -77,13 +86,16 @@ export default function PrivacyPage() {
           </p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           {POLICY_SECTIONS.map((sec) => (
-            <div key={sec.title} className="space-y-2.5">
-              <h2 className="text-xl font-bold uppercase tracking-wide text-[#D7A67E]">
+            <div
+              key={sec.title}
+              className="p-6 sm:p-8 rounded-2xl bg-white border border-black/10 space-y-2.5 shadow-sm"
+            >
+              <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wide text-[#9E6B43]">
                 {sec.title}
               </h2>
-              <p className="text-sm md:text-base text-white/80 font-light leading-relaxed">
+              <p className="text-sm md:text-base text-neutral-700 font-light leading-relaxed">
                 {sec.body}
               </p>
             </div>

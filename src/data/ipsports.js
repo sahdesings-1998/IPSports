@@ -22,11 +22,11 @@ export const NAV_LINKS = [
       { label: "All Services", href: "/services" },
       { label: "Bespoke Design", href: "/services/bespoke-design" },
       { label: "Production", href: "/services/production" },
+      { label: "Sustainability", href: "/services/sustainability" },
       { label: "Innovation", href: "/services/innovation" },
     ],
   },
   { label: "Fabrics", href: "/fabrics" },
-  { label: "Case Studies", href: "/case-studies" },
   { label: "Experience", href: "/experience" },
 ];
 

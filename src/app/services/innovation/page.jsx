@@ -1,5 +1,7 @@
 import Link from "next/link";
 import EnquirySection from "@/components/EnquirySection";
+import GradientText from "@/components/GradientText";
+import SpotlightCard from "@/components/SpotlightCard";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export const metadata = {
@@ -34,53 +36,63 @@ const INNOVATION_PILLARS = [
 export default function InnovationPage() {
   return (
     <>
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 px-6 md:px-12 xl:px-16 bg-[#050505] border-b border-white/10 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/images/prod-machine2.jpg"
-            alt="IPSPORTS textile R&D and manufacturing"
-            className="w-full h-full object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/80 via-[#050505]/65 to-[#050505]" />
-        </div>
-
-        <div className="relative z-10 w-full max-w-[1680px] mx-auto space-y-6">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white/60 hover:text-[#D7A67E] transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to all services</span>
-          </Link>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white">
-            Innovation
-          </h1>
-          <p className="text-lg md:text-xl text-white/80 font-light leading-relaxed max-w-3xl">
-            Innovation drives everything we do at IPsports. Our in-house R&amp;D team
-            collaborates with key partners to continuously advance our sportswear
-            technology and performance. We go beyond traditional design, starting our
-            innovation process at conception - meticulously considering the form, fit,
-            fabrics, and function of every garment.
-          </p>
-          <div className="pt-2">
+      <section className="pt-28 sm:pt-32 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F6F4] text-[#111111]">
+        <div className="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
             <Link
-              href="/contact"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold transition-transform duration-200 hover:scale-[1.02]"
+              href="/services"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-500 hover:text-[#9E6B43] transition-colors font-semibold"
             >
-              <span>ENQUIRE NOW</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to all services</span>
             </Link>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight">
+              <GradientText
+                colors={["#111111", "#9E6B43", "#111111"]}
+                animationSpeed={8}
+                variant="linear"
+                followPointer
+              >
+                Innovation
+              </GradientText>
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl text-neutral-700 font-light leading-relaxed max-w-3xl">
+              Innovation drives everything we do at IPsports. Our in-house R&amp;D team
+              collaborates with key partners to continuously advance our sportswear
+              technology and performance. We go beyond traditional design, starting our
+              innovation process at conception - meticulously considering the form, fit,
+              fabrics, and function of every garment.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#111111] hover:text-white transition-all"
+              >
+                <span>ENQUIRE NOW</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-black/10 bg-white shadow-sm">
+              <img
+                src="/images/prod-machine2.jpg"
+                alt="IPSPORTS textile R&D and manufacturing"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#0B0B0B] py-20 md:py-28 px-6 md:px-12 xl:px-16 border-b border-white/10">
+      <section className="bg-[#EBE6DF] text-[#111111] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
         <div className="w-full max-w-[1680px] mx-auto space-y-12">
           <div className="max-w-4xl space-y-4">
-            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E]">
+            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#9E6B43]">
               How we innovate
             </span>
-            <p className="text-xl md:text-2xl text-white/90 font-light leading-relaxed">
+            <p className="text-xl md:text-2xl text-[#111111] font-medium leading-relaxed">
               Recognising a market gap, we are pioneering accessible, custom sportswear
               that serves athletes of all levels and abilities. Our commitment to
               advancement means each new garment builds on extensive research and testing,
@@ -89,26 +101,27 @@ export default function InnovationPage() {
             </p>
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-white">
+          <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">
             Our comprehensive design approach focuses on key areas that drive excellence:
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             {INNOVATION_PILLARS.map((pillar, idx) => (
-              <div
+              <SpotlightCard
                 key={pillar.title}
-                className="p-8 rounded-lg bg-[#111111] border border-white/10 space-y-3 hover:border-[#D7A67E]/50 transition-colors"
+                spotlightColor="rgba(215, 166, 126, 0.22)"
+                className="p-8 rounded-2xl bg-white border border-black/10 space-y-3 hover:border-[#9E6B43]/60 transition-colors shadow-sm"
               >
-                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#D7A67E]">
+                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#9E6B43] block">
                   0{idx + 1}
                 </span>
-                <h3 className="text-xl font-bold uppercase tracking-wide text-white">
+                <h3 className="text-xl font-bold uppercase tracking-wide text-[#111111]">
                   {pillar.title}
                 </h3>
-                <p className="text-sm md:text-base text-white/75 font-light leading-relaxed">
+                <p className="text-sm md:text-base text-neutral-600 font-light leading-relaxed">
                   {pillar.description}
                 </p>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>
