@@ -37,12 +37,12 @@ export default function Navbar() {
           href="/"
           className={`pointer-events-auto inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-lg border transition-all duration-300 group shrink-0 ${
             scrolled
-              ? "bg-[#111111]/95 border-white/15 shadow-lg backdrop-blur-md"
-              : "bg-[#111111]/85 border-white/15 shadow-md backdrop-blur-md"
+              ? "bg-[#1B0D0B]/95 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
+              : "bg-[#2A1512]/85 border-[#B77A53]/25 shadow-md backdrop-blur-md"
           }`}
         >
           <span
-            className="w-2 h-2 rounded-full bg-[#D7A67E] animate-pulse shrink-0"
+            className="w-2 h-2 rounded-full bg-[#D98252] animate-pulse shrink-0"
             title="UK Manufacturing Active"
           />
           <img
@@ -57,14 +57,14 @@ export default function Navbar() {
           aria-label="Primary Navigation"
           className={`pointer-events-auto hidden md:flex items-center gap-1 lg:gap-2 px-2.5 py-1.5 rounded-lg border transition-all duration-300 ${
             scrolled
-              ? "bg-[#111111]/95 border-white/15 shadow-lg backdrop-blur-md"
-              : "bg-[#111111]/85 border-white/15 shadow-md backdrop-blur-md"
+              ? "bg-[#1B0D0B]/95 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
+              : "bg-[#2A1512]/85 border-[#B77A53]/25 shadow-md backdrop-blur-md"
           }`}
         >
           <Link
             href="/"
             aria-label="IPSPORTS Home"
-            className="w-8 h-8 rounded-lg bg-[#050505] border border-white/10 flex items-center justify-center p-1.5 mr-1 shrink-0 hover:border-[#D7A67E]/60 transition-colors"
+            className="w-8 h-8 rounded-lg bg-[#1B0D0B] border border-[#B77A53]/25 flex items-center justify-center p-1.5 mr-1 shrink-0 hover:border-[#D98252] transition-colors"
           >
             <img
               src="/images/ip-icon.png"
@@ -94,8 +94,8 @@ export default function Navbar() {
                     aria-expanded={servicesOpen}
                     className={`flex items-center gap-1 px-2.5 lg:px-3.5 py-1.5 rounded-lg text-xs uppercase tracking-[0.16em] font-semibold transition-colors duration-200 cursor-pointer ${
                       isActive
-                        ? "bg-white/10 text-[#D7A67E]"
-                        : "text-white/90 hover:text-[#D7A67E] hover:bg-white/5"
+                        ? "bg-[#54271D]/60 text-[#F4A477]"
+                        : "text-[#F7F3EF]/90 hover:text-[#F4A477] hover:bg-[#54271D]/35"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -108,15 +108,15 @@ export default function Navbar() {
 
                   {servicesOpen && (
                     <div className="absolute left-0 top-full pt-2.5 w-52">
-                      <div className="bg-[#111111]/95 backdrop-blur-md border border-white/15 rounded-lg py-1.5 shadow-2xl">
+                      <div className="bg-[#1B0D0B]/95 backdrop-blur-md border border-[#B77A53]/30 rounded-lg py-1.5 shadow-2xl">
                         {item.children.map((sub) => (
                           <Link
                             key={sub.href}
                             href={sub.href}
                             className={`block px-4 py-2 text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 ${
                               pathname === sub.href
-                                ? "text-[#D7A67E] bg-white/5"
-                                : "text-white/85 hover:text-[#D7A67E] hover:bg-white/5"
+                                ? "text-[#F4A477] bg-[#54271D]/45"
+                                : "text-[#F7F3EF]/85 hover:text-[#F4A477] hover:bg-[#54271D]/30"
                             }`}
                           >
                             {sub.label}
@@ -135,8 +135,8 @@ export default function Navbar() {
                 href={item.href}
                 className={`px-2.5 lg:px-3.5 py-1.5 rounded-lg text-xs uppercase tracking-[0.16em] font-semibold transition-colors duration-200 ${
                   isActive
-                    ? "bg-white/10 text-[#D7A67E]"
-                    : "text-white/90 hover:text-[#D7A67E] hover:bg-white/5"
+                    ? "bg-[#54271D]/60 text-[#F4A477]"
+                    : "text-[#F7F3EF]/90 hover:text-[#F4A477] hover:bg-[#54271D]/35"
                 }`}
               >
                 {item.label}
@@ -150,7 +150,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => openEnquiry()}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold shadow-md transition-all duration-200 hover:scale-[1.02] hover:bg-[#e5bc9a] active:scale-95 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#D98252] to-[#F4A477] text-[#1B0D0B] text-xs uppercase tracking-[0.2em] font-bold shadow-md transition-all duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-95 cursor-pointer"
           >
             Enquire
           </button>
@@ -160,7 +160,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="md:hidden p-2.5 rounded-lg bg-[#111111]/90 border border-white/15 text-white hover:text-[#D7A67E] backdrop-blur-md shadow-md transition-colors cursor-pointer"
+            className="md:hidden p-2.5 rounded-lg bg-[#2A1512]/90 border border-[#B77A53]/30 text-[#F7F3EF] hover:text-[#F4A477] backdrop-blur-md shadow-md transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -169,7 +169,7 @@ export default function Navbar() {
 
       {/* Compact Mobile Menu Drawer */}
       {mobileOpen && (
-        <div className="pointer-events-auto md:hidden mx-4 sm:mx-6 mt-2.5 rounded-lg bg-[#111111]/98 backdrop-blur-xl border border-white/15 p-5 space-y-3 shadow-2xl">
+        <div className="pointer-events-auto md:hidden mx-4 sm:mx-6 mt-2.5 rounded-lg bg-[#1B0D0B]/98 backdrop-blur-xl border border-[#B77A53]/30 p-5 space-y-3 shadow-2xl">
           {menuItems.map((item) => {
             const isActive =
               item.href === "/" ? pathname === "/" : pathname === item.href;
@@ -179,14 +179,14 @@ export default function Navbar() {
                   href={item.href}
                   className={`block px-3 py-2 rounded-lg text-sm uppercase tracking-[0.16em] font-bold transition-colors ${
                     isActive
-                      ? "bg-white/10 text-[#D7A67E]"
-                      : "text-white hover:bg-white/5"
+                      ? "bg-[#54271D]/60 text-[#F4A477]"
+                      : "text-[#F7F3EF] hover:bg-[#54271D]/35"
                   }`}
                 >
                   {item.label}
                 </Link>
                 {item.children && (
-                  <div className="pl-4 space-y-1 border-l border-white/10 ml-3">
+                  <div className="pl-4 space-y-1 border-l border-[#B77A53]/25 ml-3">
                     {item.children
                       .filter((c) => c.href !== "/services")
                       .map((sub) => (
@@ -195,8 +195,8 @@ export default function Navbar() {
                           href={sub.href}
                           className={`block px-2.5 py-1.5 rounded-lg text-xs uppercase tracking-[0.15em] ${
                             pathname === sub.href
-                              ? "text-[#D7A67E] bg-white/5"
-                              : "text-white/70 hover:text-white"
+                              ? "text-[#F4A477] bg-[#54271D]/45"
+                              : "text-[#F7F3EF]/75 hover:text-[#F4A477]"
                           }`}
                         >
                           {sub.label}
@@ -208,14 +208,14 @@ export default function Navbar() {
             );
           })}
 
-          <div className="pt-2 border-t border-white/10">
+          <div className="pt-2 border-t border-[#B77A53]/25">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 openEnquiry();
               }}
-              className="block w-full text-center px-5 py-3 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold cursor-pointer"
+              className="block w-full text-center px-5 py-3 rounded-lg bg-gradient-to-r from-[#D98252] to-[#F4A477] text-[#1B0D0B] text-xs uppercase tracking-[0.2em] font-bold cursor-pointer"
             >
               Enquire
             </button>

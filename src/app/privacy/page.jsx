@@ -62,15 +62,15 @@ const POLICY_SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <section className="pt-28 sm:pt-32 pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F6F4] text-[#111111]">
+    <section className="pt-28 sm:pt-32 pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F3EF] text-[#2A1512]">
       <div className="w-full max-w-5xl mx-auto space-y-10">
         <div className="space-y-4 border-b border-black/10 pb-8">
-          <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#9E6B43] block">
+          <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#B77A53] block">
             Legal
           </span>
           <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tight">
             <GradientText
-              colors={["#111111", "#9E6B43", "#111111"]}
+              colors={["#2A1512", "#B77A53", "#2A1512"]}
               animationSpeed={8}
               variant="linear"
               followPointer
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
               key={sec.title}
               className="p-6 sm:p-8 rounded-2xl bg-white border border-black/10 space-y-2.5 shadow-sm"
             >
-              <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wide text-[#9E6B43]">
+              <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wide text-[#B77A53]">
                 {sec.title}
               </h2>
               <p className="text-sm md:text-base text-neutral-700 font-light leading-relaxed">

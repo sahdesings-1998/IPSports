@@ -36,19 +36,19 @@ const INNOVATION_PILLARS = [
 export default function InnovationPage() {
   return (
     <>
-      <section className="pt-28 sm:pt-32 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F6F4] text-[#111111]">
+      <section className="pt-28 sm:pt-32 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F3EF] text-[#2A1512]">
         <div className="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-500 hover:text-[#9E6B43] transition-colors font-semibold"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-500 hover:text-[#B77A53] transition-colors font-semibold"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to all services</span>
             </Link>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight">
               <GradientText
-                colors={["#111111", "#9E6B43", "#111111"]}
+                colors={["#2A1512", "#B77A53", "#2A1512"]}
                 animationSpeed={8}
                 variant="linear"
                 followPointer
@@ -66,7 +66,7 @@ export default function InnovationPage() {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#111111] hover:text-white transition-all"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D98252] text-[#1B0D0B] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#2A1512] hover:text-white transition-all"
               >
                 <span>ENQUIRE NOW</span>
                 <ArrowRight className="w-4 h-4" />
@@ -86,13 +86,13 @@ export default function InnovationPage() {
         </div>
       </section>
 
-      <section className="bg-[#EBE6DF] text-[#111111] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
+      <section className="bg-[#F7F3EF] text-[#2A1512] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
         <div className="w-full max-w-[1680px] mx-auto space-y-12">
           <div className="max-w-4xl space-y-4">
-            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#9E6B43]">
+            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#B77A53]">
               How we innovate
             </span>
-            <p className="text-xl md:text-2xl text-[#111111] font-medium leading-relaxed">
+            <p className="text-xl md:text-2xl text-[#2A1512] font-medium leading-relaxed">
               Recognising a market gap, we are pioneering accessible, custom sportswear
               that serves athletes of all levels and abilities. Our commitment to
               advancement means each new garment builds on extensive research and testing,
@@ -110,12 +110,12 @@ export default function InnovationPage() {
               <SpotlightCard
                 key={pillar.title}
                 spotlightColor="rgba(215, 166, 126, 0.22)"
-                className="p-8 rounded-2xl bg-white border border-black/10 space-y-3 hover:border-[#9E6B43]/60 transition-colors shadow-sm"
+                className="p-8 rounded-2xl bg-white border border-black/10 space-y-3 hover:border-[#B77A53]/60 transition-colors shadow-sm"
               >
-                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#9E6B43] block">
+                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#B77A53] block">
                   0{idx + 1}
                 </span>
-                <h3 className="text-xl font-bold uppercase tracking-wide text-[#111111]">
+                <h3 className="text-xl font-bold uppercase tracking-wide text-[#2A1512]">
                   {pillar.title}
                 </h3>
                 <p className="text-sm md:text-base text-neutral-600 font-light leading-relaxed">

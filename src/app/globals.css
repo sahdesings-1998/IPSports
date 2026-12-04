@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --surface: #111111;
-  --foreground: #ffffff;
-  --muted: #999999;
-  --accent: #d7a67e;
-  --accent-hover: #e5bc9a;
+  --background: #1b0d0b;
+  --surface: #2a1512;
+  --surface-warm: #54271d;
+  --foreground: #f7f3ef;
+  --muted: #b77a53;
+  --accent: #d98252;
+  --accent-hover: #f4a477;
 }
 
 @theme inline {
@@ -18,15 +19,52 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #050505;
-  color: #ffffff;
+  background-color: #1b0d0b;
+  color: #f7f3ef;
   overflow-x: clip;
 }
 
 body {
-  background-color: #050505;
-  color: #ffffff;
+  background-color: #1b0d0b;
+  color: #f7f3ef;
   overflow-x: clip;
+}
+
+/* Rich Espresso, Dark Chocolate, Burnt Brown & Copper Gradients */
+.bg-espresso-glow {
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(217, 130, 82, 0.18) 0%,
+    rgba(84, 39, 29, 0.28) 32%,
+    #1b0d0b 72%
+  );
+}
+
+.bg-chocolate-glow {
+  background: radial-gradient(
+      circle at 82% 20%,
+      rgba(217, 130, 82, 0.16) 0%,
+      transparent 52%
+    ),
+    linear-gradient(180deg, #2a1512 0%, rgba(84, 39, 29, 0.55) 55%, #2a1512 100%);
+}
+
+.bg-burnt-gradient {
+  background: radial-gradient(
+      circle at 20% 25%,
+      rgba(244, 164, 119, 0.16) 0%,
+      transparent 50%
+    ),
+    linear-gradient(135deg, #54271d 0%, #2a1512 58%, #54271d 100%);
+}
+
+.bg-copper-halo {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(244, 164, 119, 0.22) 0%,
+    rgba(217, 130, 82, 0.1) 42%,
+    transparent 72%
+  );
 }
 
 /* Custom 3D Perspective & Rolodex Utilities */

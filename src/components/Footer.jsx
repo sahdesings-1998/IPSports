@@ -74,11 +74,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-white text-[#111111] pt-12 md:pt-16 overflow-hidden">
+    <footer className="bg-[#1B0D0B] text-[#F7F3EF] pt-12 md:pt-16 border-t border-[#B77A53]/20 overflow-hidden">
       <div className="w-full max-w-[1680px] mx-auto px-6 md:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Left Brand Gradient Card */}
-          <div className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#1B1511] via-[#7A5336] to-[#D7A67E] p-5 sm:p-8 flex flex-col justify-between min-h-[280px] sm:min-h-[300px] lg:min-h-[340px] text-white shadow-sm">
+          <div className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#2A1512] via-[#54271D] to-[#D98252]/75 p-5 sm:p-8 flex flex-col justify-between min-h-[280px] sm:min-h-[300px] lg:min-h-[340px] text-[#F7F3EF] border border-[#B77A53]/30 shadow-lg">
             <div>
               <Link href="/" className="inline-flex items-center group">
                 <img
@@ -93,7 +93,7 @@ export default function Footer() {
               <div className="space-y-1.5">
                 <div className="text-base sm:text-lg font-semibold leading-snug">
                   <GradientText
-                    colors={["#FFFFFF", "#D7A67E", "#F4D5B8", "#FFFFFF"]}
+                    colors={["#F7F3EF", "#F4A477", "#D98252", "#F7F3EF"]}
                     animationSpeed={7}
                     variant="linear"
                     followPointer
@@ -101,13 +101,13 @@ export default function Footer() {
                     {SITE_INFO.tagline}
                   </GradientText>
                 </div>
-                <p className="text-sm text-white/75 hover:text-white transition-colors duration-300 font-light">
+                <p className="text-sm text-[#F7F3EF]/80 hover:text-[#F7F3EF] transition-colors duration-300 font-light">
                   Bespoke technical teamwear, made in our own factory.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <span className="text-xs italic text-white/80 hover:text-[#F4D5B8] transition-colors duration-200 font-light cursor-default">
+                <span className="text-xs italic text-[#F7F3EF]/80 hover:text-[#F4A477] transition-colors duration-200 font-light cursor-default">
                   Stay in touch!
                 </span>
 
@@ -120,7 +120,7 @@ export default function Footer() {
                       rel="noopener noreferrer"
                       aria-label={s.name}
                       title={s.name}
-                      className="w-9 h-9 rounded-lg bg-[#111111] text-white flex items-center justify-center border border-white/15 hover:bg-[#D7A67E] hover:text-[#050505] active:scale-95 transition-all duration-200 hover:-translate-y-0.5"
+                      className="w-9 h-9 rounded-lg bg-[#1B0D0B] text-[#F7F3EF] flex items-center justify-center border border-[#B77A53]/35 hover:bg-[#D98252] hover:text-[#1B0D0B] active:scale-95 transition-all duration-200 hover:-translate-y-0.5"
                     >
                       <SocialIcon name={s.name} />
                     </a>
@@ -130,18 +130,18 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Right Light Neutral Card */}
-          <div className="lg:col-span-8 relative rounded-2xl bg-[#F3F3F3] p-5 sm:p-9 lg:p-10 flex flex-col justify-between min-h-[280px] sm:min-h-[300px] lg:min-h-[340px]">
+          {/* Right Dark Chocolate Card */}
+          <div className="lg:col-span-8 relative rounded-2xl bg-gradient-to-br from-[#2A1512] via-[#2A1512] to-[#1B0D0B] border border-[#B77A53]/25 p-5 sm:p-9 lg:p-10 flex flex-col justify-between min-h-[280px] sm:min-h-[300px] lg:min-h-[340px]">
             {/* Floating Tilted Brand Icon Badge (Top Right) */}
             <div className="hidden sm:flex flex-col items-center absolute -top-4 right-8 md:right-12 pointer-events-none select-none">
-              <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#D7A67E] to-[#9E6B43] shadow-lg border-2 border-white/80 rotate-12 flex items-center justify-center p-3">
+              <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#D98252] to-[#54271D] shadow-lg border-2 border-[#F4A477]/50 rotate-12 flex items-center justify-center p-3">
                 <img
                   src="/images/ip-icon.png"
                   alt=""
                   className="w-full h-full object-contain -rotate-6"
                 />
               </div>
-              <span className="mt-1.5 text-[11px] italic text-neutral-400">
+              <span className="mt-1.5 text-[11px] italic text-[#B77A53]">
                 Built for clubs.
               </span>
             </div>
@@ -149,7 +149,7 @@ export default function Footer() {
             {/* Top Navigation Columns */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 pr-0 sm:pr-24">
               <div className="space-y-3">
-                <p className="text-xs italic text-neutral-400 font-medium">
+                <p className="text-xs italic text-[#B77A53] font-medium">
                   Navigation
                 </p>
                 <ul className="space-y-2">
@@ -160,12 +160,12 @@ export default function Footer() {
                         onClick={() => setActiveNav(item.href)}
                         className={`group relative inline-flex items-center text-sm font-medium transition-all duration-200 hover:translate-x-1 active:scale-95 ${
                           activeNav === item.href
-                            ? "text-[#9E6B43]"
-                            : "text-[#111111] hover:text-[#B47D52]"
+                            ? "text-[#F4A477]"
+                            : "text-[#F7F3EF]/85 hover:text-[#F4A477]"
                         }`}
                       >
                         <span>{item.label}</span>
-                        <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-[#D7A67E] transition-all duration-300 group-hover:w-full" />
+                        <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-[#D98252] transition-all duration-300 group-hover:w-full" />
                       </Link>
                     </li>
                   ))}
@@ -173,7 +173,7 @@ export default function Footer() {
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs italic text-neutral-400 font-medium">
+                <p className="text-xs italic text-[#B77A53] font-medium">
                   Company
                 </p>
                 <ul className="space-y-2">
@@ -184,12 +184,12 @@ export default function Footer() {
                         onClick={() => setActiveNav(item.href)}
                         className={`group relative inline-flex items-center text-sm font-medium transition-all duration-200 hover:translate-x-1 active:scale-95 ${
                           activeNav === item.href
-                            ? "text-[#9E6B43]"
-                            : "text-[#111111] hover:text-[#B47D52]"
+                            ? "text-[#F4A477]"
+                            : "text-[#F7F3EF]/85 hover:text-[#F4A477]"
                         }`}
                       >
                         <span>{item.label}</span>
-                        <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-[#D7A67E] transition-all duration-300 group-hover:w-full" />
+                        <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-[#D98252] transition-all duration-300 group-hover:w-full" />
                       </Link>
                     </li>
                   ))}
@@ -197,23 +197,23 @@ export default function Footer() {
               </div>
 
               <div className="col-span-2 sm:col-span-1 space-y-3">
-                <p className="text-xs italic text-neutral-400 font-medium">
+                <p className="text-xs italic text-[#B77A53] font-medium">
                   Contact
                 </p>
-                <div className="space-y-2 text-sm font-medium text-[#111111]">
+                <div className="space-y-2 text-sm font-medium text-[#F7F3EF]">
                   <a
                     href={`mailto:${SITE_INFO.email}?subject=Enquiry`}
-                    className="group relative inline-block hover:text-[#B47D52] hover:translate-x-1 active:scale-95 transition-all duration-200 break-all"
+                    className="group relative inline-block hover:text-[#F4A477] hover:translate-x-1 active:scale-95 transition-all duration-200 break-all"
                   >
                     {SITE_INFO.email}
-                    <span className="block h-[1.5px] w-0 bg-[#D7A67E] transition-all duration-300 group-hover:w-full" />
+                    <span className="block h-[1.5px] w-0 bg-[#D98252] transition-all duration-300 group-hover:w-full" />
                   </a>
                   <a
-                    href="tel:+447595694893"
-                    className="group relative inline-block hover:text-[#B47D52] hover:translate-x-1 active:scale-95 transition-all duration-200"
+                    href={SITE_INFO.phoneHref}
+                    className="group relative inline-block hover:text-[#F4A477] hover:translate-x-1 active:scale-95 transition-all duration-200"
                   >
                     {SITE_INFO.phone}
-                    <span className="block h-[1.5px] w-0 bg-[#D7A67E] transition-all duration-300 group-hover:w-full" />
+                    <span className="block h-[1.5px] w-0 bg-[#D98252] transition-all duration-300 group-hover:w-full" />
                   </a>
                 </div>
               </div>
@@ -221,18 +221,18 @@ export default function Footer() {
 
             {/* Bottom Row: Copyright Left + Newsletter Right */}
             <div className="mt-10 pt-4 flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <p className="text-xs text-neutral-400 hover:text-neutral-700 transition-colors duration-200 order-2 md:order-1">
+              <p className="text-xs text-[#B77A53] hover:text-[#F7F3EF]/80 transition-colors duration-200 order-2 md:order-1">
                 © 2026 IPSPORTS. Manchester, UK. All rights reserved.
               </p>
 
               <div className="w-full md:max-w-md space-y-2.5 order-1 md:order-2">
                 <div>
-                  <p className="text-sm text-neutral-500 font-normal">
+                  <p className="text-sm text-[#B77A53] font-normal">
                     {SITE_INFO.tagline}
                   </p>
                   <div className="text-sm sm:text-base font-bold">
                     <GradientText
-                      colors={["#111111", "#8C5A32", "#D7A67E", "#111111"]}
+                      colors={["#F7F3EF", "#F4A477", "#D98252", "#F7F3EF"]}
                       animationSpeed={8}
                       variant="linear"
                       followPointer
@@ -243,14 +243,14 @@ export default function Footer() {
                 </div>
 
                 {subscribed ? (
-                  <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white border border-[#D7A67E] text-sm text-[#111111]">
-                    <CheckCircle2 className="w-4 h-4 text-[#B47D52] shrink-0" />
+                  <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#1B0D0B] border border-[#D98252]/50 text-sm text-[#F7F3EF]">
+                    <CheckCircle2 className="w-4 h-4 text-[#F4A477] shrink-0" />
                     <span>Thank you for subscribing to IPSPORTS updates.</span>
                   </div>
                 ) : (
                   <form
                     onSubmit={handleNewsletter}
-                    className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white rounded-xl p-1.5 border border-black/5 shadow-sm focus-within:border-[#D7A67E] transition-colors"
+                    className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-[#1B0D0B] rounded-xl p-1.5 border border-[#B77A53]/25 shadow-sm focus-within:border-[#D98252] transition-colors"
                   >
                     <input
                       type="email"
@@ -259,11 +259,11 @@ export default function Footer() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email Address"
                       aria-label="Email Address"
-                      className="w-full min-w-0 flex-1 px-3.5 py-2.5 bg-transparent text-[#111111] placeholder:text-neutral-400 text-sm focus:outline-none"
+                      className="w-full min-w-0 flex-1 px-3.5 py-2.5 bg-transparent text-[#F7F3EF] placeholder:text-[#B77A53]/70 text-sm focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="px-5 py-2.5 rounded-lg bg-[#111111] text-white text-xs uppercase tracking-[0.15em] font-semibold transition-all duration-200 hover:bg-[#D7A67E] hover:text-[#050505] active:scale-95 cursor-pointer shrink-0"
+                      className="px-5 py-2.5 rounded-lg bg-[#D98252] text-[#1B0D0B] text-xs uppercase tracking-[0.15em] font-bold transition-all duration-200 hover:bg-[#F4A477] active:scale-95 cursor-pointer shrink-0"
                     >
                       SIGN UP
                     </button>
@@ -294,10 +294,10 @@ export default function Footer() {
         <GradientText
           colors={
             watermarkActive
-              ? ["#111111", "#D7A67E", "#9E6B43", "#111111"]
+              ? ["#F7F3EF", "#F4A477", "#D98252", "#F7F3EF"]
               : watermarkHovered
-              ? ["#D7A67E", "#9E6B43", "#111111", "#D7A67E"]
-              : ["#E2D6CC", "#D7A67E", "#C48E63", "#D7A67E"]
+              ? ["#F4A477", "#D98252", "#54271D", "#F4A477"]
+              : ["#2A1512", "#54271D", "#B77A53", "#54271D"]
           }
           animationSpeed={watermarkActive ? 5 : 7}
           variant="flow"

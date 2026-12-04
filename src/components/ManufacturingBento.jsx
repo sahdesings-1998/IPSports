@@ -47,13 +47,13 @@ export default function ManufacturingBento() {
     <section
       ref={sectionRef}
       id="club-callout"
-      className="bg-white text-[#111111] py-14 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 xl:px-16 overflow-hidden"
+      className="bg-white text-[#2A1512] py-14 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 xl:px-16 overflow-hidden"
     >
       <div className="w-full max-w-[1680px] mx-auto space-y-6">
         {/* Top Club Mockup Ribbon */}
-        <div className="bento-reveal rounded-2xl bg-[#111111] text-white px-5 sm:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border border-black/10">
+        <div className="bento-reveal rounded-2xl bg-[#2A1512] text-white px-5 sm:px-8 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border border-black/10">
           <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-[#D7A67E] animate-pulse shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#D98252] animate-pulse shrink-0" />
             <p className="text-xs sm:text-sm uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-white/90">
               {HERO_DATA.callout}
             </p>
@@ -61,7 +61,7 @@ export default function ManufacturingBento() {
           <button
             type="button"
             onClick={() => openEnquiry({ garments: ["Matchday Kits", "Full Club Shop"] })}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D7A67E] text-[#050505] text-[11px] uppercase tracking-[0.18em] font-bold hover:bg-[#e5bc9a] active:scale-95 transition-all shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D98252] text-[#1B0D0B] text-[11px] uppercase tracking-[0.18em] font-bold hover:bg-[#F4A477] active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <span>Get Your Free Mockup</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -73,17 +73,17 @@ export default function ManufacturingBento() {
           {/* Left Light Neutral Statement Card */}
           <SpotlightCard
             spotlightColor="rgba(215, 166, 126, 0.22)"
-            className="bento-reveal lg:col-span-8 rounded-2xl bg-[#F3F3F3] p-5 sm:p-10 md:p-14 flex flex-col justify-between border border-black/5"
+            className="bento-reveal lg:col-span-8 rounded-2xl bg-[#F7F3EF] p-5 sm:p-10 md:p-14 flex flex-col justify-between border border-black/5"
           >
             <div className="space-y-4 sm:space-y-6">
-              <span className="inline-block text-xs uppercase tracking-[0.25em] font-bold text-[#9E6B43]">
+              <span className="inline-block text-xs uppercase tracking-[0.25em] font-bold text-[#B77A53]">
                 Vertical Manufacturing
               </span>
-              <h2 className="text-xl sm:text-3xl md:text-4xl xl:text-[2.75rem] font-extrabold tracking-tight leading-[1.18] text-[#111111]">
+              <h2 className="text-xl sm:text-3xl md:text-4xl xl:text-[2.75rem] font-extrabold tracking-tight leading-[1.18] text-[#2A1512]">
                 From fabric selection to garment construction, we oversee every detail. As
                 one of the few UK sports apparel brands with its{" "}
                 <GradientText
-                  colors={["#111111", "#9E6B43", "#D7A67E", "#111111"]}
+                  colors={["#2A1512", "#B77A53", "#D98252", "#2A1512"]}
                   animationSpeed={7}
                   variant="linear"
                   followPointer
@@ -101,7 +101,7 @@ export default function ManufacturingBento() {
               </p>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold text-[#111111] hover:text-[#9E6B43] transition-colors shrink-0"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold text-[#2A1512] hover:text-[#B77A53] transition-colors shrink-0"
               >
                 <span>Our Story</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -110,9 +110,9 @@ export default function ManufacturingBento() {
           </SpotlightCard>
 
           {/* Right Brand Gradient Card */}
-          <div className="bento-reveal lg:col-span-4 relative rounded-2xl bg-gradient-to-br from-[#1B1511] via-[#7A5336] to-[#D7A67E] p-7 sm:p-9 text-white flex flex-col justify-between">
+          <div className="bento-reveal lg:col-span-4 relative rounded-2xl bg-gradient-to-br from-[#54271D] via-[#54271D] to-[#D98252] p-7 sm:p-9 text-white flex flex-col justify-between">
             {/* Floating Tilted Brand Icon */}
-            <div className="hidden sm:flex absolute -top-4 right-7 w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D7A67E] to-[#9E6B43] shadow-lg border-2 border-white/80 rotate-12 items-center justify-center p-3 pointer-events-none">
+            <div className="hidden sm:flex absolute -top-4 right-7 w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D98252] to-[#B77A53] shadow-lg border-2 border-white/80 rotate-12 items-center justify-center p-3 pointer-events-none">
               <img
                 src="/images/ip-icon.png"
                 alt=""
@@ -131,9 +131,9 @@ export default function ManufacturingBento() {
               {FACTORY_PILLARS.map((item) => (
                 <div
                   key={item.label}
-                  className="p-4 rounded-xl bg-black/25 backdrop-blur-sm border border-white/15 hover:bg-black/40 hover:border-[#F4D5B8]/50 transition-all duration-300"
+                  className="p-4 rounded-xl bg-black/25 backdrop-blur-sm border border-white/15 hover:bg-black/40 hover:border-[#F4A477]/50 transition-all duration-300"
                 >
-                  <p className="text-lg sm:text-xl font-black text-[#F4D5B8] tracking-tight">
+                  <p className="text-lg sm:text-xl font-black text-[#F4A477] tracking-tight">
                     {item.value}
                   </p>
                   <p className="text-[11px] text-white/80 leading-snug mt-1">

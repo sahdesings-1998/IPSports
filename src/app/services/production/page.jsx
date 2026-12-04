@@ -22,19 +22,19 @@ const FACTORY_GALLERY = [
 export default function ProductionPage() {
   return (
     <>
-      <section className="pt-28 sm:pt-32 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F6F4] text-[#111111]">
+      <section className="pt-28 sm:pt-32 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-[#F7F3EF] text-[#2A1512]">
         <div className="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-500 hover:text-[#9E6B43] transition-colors font-semibold"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-500 hover:text-[#B77A53] transition-colors font-semibold"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to all services</span>
             </Link>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight">
               <GradientText
-                colors={["#111111", "#9E6B43", "#111111"]}
+                colors={["#2A1512", "#B77A53", "#2A1512"]}
                 animationSpeed={8}
                 variant="linear"
                 followPointer
@@ -50,7 +50,7 @@ export default function ProductionPage() {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#111111] hover:text-white transition-all"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D98252] text-[#1B0D0B] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#2A1512] hover:text-white transition-all"
               >
                 <span>ENQUIRE NOW</span>
                 <ArrowRight className="w-4 h-4" />
@@ -70,10 +70,10 @@ export default function ProductionPage() {
         </div>
       </section>
 
-      <section className="bg-[#0B0B0B] text-white py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
+      <section className="bg-chocolate-glow text-white py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
         <div className="w-full max-w-[1680px] mx-auto space-y-12">
           <div className="max-w-4xl space-y-4">
-            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E]">
+            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D98252]">
               Own Factory Control
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-snug">
@@ -85,8 +85,8 @@ export default function ProductionPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <SpotlightCard className="p-8 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
-              <h3 className="text-xl font-bold uppercase tracking-wide text-[#D7A67E]">
+            <SpotlightCard className="p-8 rounded-2xl bg-[#2A1512] border border-white/10 space-y-4">
+              <h3 className="text-xl font-bold uppercase tracking-wide text-[#D98252]">
                 Rigorous production schedule
               </h3>
               <p className="text-sm md:text-base text-white/75 font-light leading-relaxed">
@@ -97,8 +97,8 @@ export default function ProductionPage() {
               </p>
             </SpotlightCard>
 
-            <SpotlightCard className="p-8 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
-              <h3 className="text-xl font-bold uppercase tracking-wide text-[#D7A67E]">
+            <SpotlightCard className="p-8 rounded-2xl bg-[#2A1512] border border-white/10 space-y-4">
+              <h3 className="text-xl font-bold uppercase tracking-wide text-[#D98252]">
                 Sublimation
               </h3>
               <p className="text-sm md:text-base text-white/75 font-light leading-relaxed">
@@ -109,8 +109,8 @@ export default function ProductionPage() {
               </p>
             </SpotlightCard>
 
-            <SpotlightCard className="p-8 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
-              <h3 className="text-xl font-bold uppercase tracking-wide text-[#D7A67E]">
+            <SpotlightCard className="p-8 rounded-2xl bg-[#2A1512] border border-white/10 space-y-4">
+              <h3 className="text-xl font-bold uppercase tracking-wide text-[#D98252]">
                 Cut, make, sew
               </h3>
               <p className="text-sm md:text-base text-white/75 font-light leading-relaxed">
@@ -121,16 +121,16 @@ export default function ProductionPage() {
             </SpotlightCard>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="flex md:grid md:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 pb-2 md:pb-0 no-scrollbar">
             {FACTORY_GALLERY.map((img) => (
               <div
                 key={img.src}
-                className="aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-[#111111] group"
+                className="w-[74vw] min-w-[205px] max-w-[280px] md:w-auto md:min-w-0 md:max-w-none shrink-0 snap-center aspect-square rounded-2xl overflow-hidden border border-[#B77A53]/25 bg-[#2A1512] group"
               >
                 <img
                   src={img.src}
                   alt={img.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-500"
                 />
               </div>
             ))}

@@ -12,9 +12,9 @@ export const metadata = {
 export default function CaseStudiesPage() {
   return (
     <>
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-6 md:px-12 xl:px-16 bg-[#050505] border-b border-white/10">
+      <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-6 md:px-12 xl:px-16 bg-espresso-glow border-b border-white/10">
         <div className="w-full max-w-[1680px] mx-auto space-y-6">
-          <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E]">
+          <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D98252]">
             Portfolio
           </span>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white max-w-4xl">
@@ -27,12 +27,12 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      <section className="bg-[#0B0B0B] py-20 md:py-28 px-6 md:px-12 xl:px-16">
+      <section className="bg-chocolate-glow py-20 md:py-28 px-6 md:px-12 xl:px-16">
         <div className="w-full max-w-[1680px] mx-auto space-y-12">
           {CASE_STUDIES.map((cs, idx) => (
             <article
               key={cs.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-[#111111] border border-white/10 overflow-hidden p-6 sm:p-8 lg:p-10 hover:border-[#D7A67E]/50 transition-colors"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-[#2A1512] border border-white/10 overflow-hidden p-6 sm:p-8 lg:p-10 hover:border-[#D98252]/50 transition-colors"
             >
               <div
                 className={`lg:col-span-6 ${
@@ -41,12 +41,12 @@ export default function CaseStudiesPage() {
               >
                 <Link
                   href={`/experience/${cs.slug}`}
-                  className="block aspect-[4/3] rounded-xl overflow-hidden bg-black group"
+                  className="block rounded-xl overflow-hidden bg-[#1B0D0B] group"
                 >
                   <img
                     src={cs.image}
                     alt={cs.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-auto max-h-[520px] object-cover object-top block group-hover:scale-105 transition-transform duration-500"
                   />
                 </Link>
               </div>
@@ -56,7 +56,7 @@ export default function CaseStudiesPage() {
                   idx % 2 === 1 ? "lg:order-1" : ""
                 }`}
               >
-                <span className="text-xs uppercase tracking-[0.22em] font-bold text-[#D7A67E] block">
+                <span className="text-xs uppercase tracking-[0.22em] font-bold text-[#D98252] block">
                   0{idx + 1} · {cs.subtitle}
                 </span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-white">
@@ -71,7 +71,7 @@ export default function CaseStudiesPage() {
                       key={h}
                       className="flex items-center gap-2.5 text-sm text-white/85"
                     >
-                      <Check className="w-4 h-4 text-[#D7A67E] shrink-0" />
+                      <Check className="w-4 h-4 text-[#D98252] shrink-0" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -79,7 +79,7 @@ export default function CaseStudiesPage() {
                 <div className="pt-2">
                   <Link
                     href={`/experience/${cs.slug}`}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#e5bc9a] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D98252] text-[#1B0D0B] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#F4A477] transition-colors"
                   >
                     <span>View Full Case Study</span>
                     <ArrowRight className="w-4 h-4" />

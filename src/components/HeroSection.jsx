@@ -1,42 +1,69 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HERO_DATA } from "@/data/ipsports";
-import GradientText from "@/components/GradientText";
+import CircularText from "@/components/CircularText";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroSection() {
   const sectionRef = useRef(null);
-  const headingRef = useRef(null);
-  const dividerRef = useRef(null);
-  const subtitleRef = useRef(null);
+  const leftPanelRef = useRef(null);
+  const rightPanelRef = useRef(null);
+  const curtainOverlayRef = useRef(null);
+  const leftWordRef = useRef(null);
+  const rightWordRef = useRef(null);
+  const heroLogoRef = useRef(null);
+  const [ringMetrics, setRingMetrics] = useState({ size: 340, fontSize: 16 });
 
   useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const updateRingMetrics = () => {
+      const w = window.innerWidth;
+      if (w < 640) {
+        setRingMetrics({ size: 210, fontSize: 11 });
+      } else if (w < 1024) {
+        setRingMetrics({ size: 280, fontSize: 14 });
+      } else {
+        setRingMetrics({ size: 360, fontSize: 17 });
+      }
+    };
 
-    if (prefersReducedMotion) return;
+    updateRingMetrics();
+    window.addEventListener("resize", updateRingMetrics);
+    return () => window.removeEventListener("resize", updateRingMetrics);
+  }, []);
 
+  useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.85,
+        },
+      });
 
-      tl.fromTo(
-        headingRef.current,
-        { y: 24, opacity: 0, scale: 0.98 },
-        { y: 0, opacity: 0.88, scale: 1, duration: 1.05 }
-      )
-        .fromTo(
-          dividerRef.current,
-          { scaleX: 0, opacity: 0 },
-          { scaleX: 1, opacity: 1, duration: 0.7 },
-          "-=0.55"
+      tl.to(leftPanelRef.current, { xPercent: -105, ease: "power2.inOut" }, 0)
+        .to(rightPanelRef.current, { xPercent: 105, ease: "power2.inOut" }, 0)
+        .to(
+          leftWordRef.current,
+          { x: "-22vw", opacity: 0, ease: "power2.inOut" },
+          0
         )
+        .to(
+          rightWordRef.current,
+          { x: "22vw", opacity: 0, ease: "power2.inOut" },
+          0
+        )
+        .to(curtainOverlayRef.current, { opacity: 0, ease: "power2.out" }, 0)
         .fromTo(
-          subtitleRef.current,
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 0.78, duration: 0.85 },
-          "-=0.45"
+          heroLogoRef.current,
+          { y: -12, opacity: 0 },
+          { y: 0, opacity: 1, ease: "power2.out" },
+          0.3
         );
     }, sectionRef);
 
@@ -44,61 +71,142 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative h-screen min-h-[540px] sm:min-h-[600px] w-full bg-[#050505] text-white overflow-hidden flex items-center justify-center px-4 sm:px-8"
-    >
-      {/* Full-Bleed Responsive Hero Video */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={HERO_DATA.videoPoster}
-          aria-hidden="true"
-          className="w-full h-full object-cover object-center opacity-90"
-        >
-          <source src={HERO_DATA.video} type="video/webm" />
-        </video>
-        {/* Subtle vignette scrim to preserve video clarity and text legibility */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#050505]/55 via-[#050505]/25 to-[#050505]/65"
-        />
-      </div>
-
-      {/* Centered Minimal Hero Copy */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center gap-4 sm:gap-5 pt-10 sm:pt-12">
-        <h1
-          ref={headingRef}
-          aria-label="IPSPORTS"
-          className="w-full text-center font-black uppercase tracking-[-0.04em] leading-[0.88] text-white/90 opacity-90 select-none drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)] will-change-transform"
-          style={{ fontSize: "clamp(2.25rem, 13vw, 11rem)" }}
-        >
-          <span>IP</span>
-          <GradientText
-            colors={["#D7A67E", "#F4D5B8", "#FFFFFF", "#D7A67E"]}
-            animationSpeed={7}
-            variant="linear"
-            glow={0.22}
+    <section ref={sectionRef} className="relative h-[220vh] w-full bg-[#1B0D0B]">
+      <div className="sticky top-0 h-screen min-h-[600px] w-full bg-[#1B0D0B] text-[#F7F3EF] overflow-hidden pt-20 sm:pt-24 pb-6 sm:pb-10 px-4 sm:px-8 md:px-12 xl:px-16 flex flex-col justify-between">
+        {/* Only Visual Background: Full-Bleed Responsive Hero Video (No Overlay) */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={HERO_DATA.videoPoster}
+            aria-hidden="true"
+            className="w-full h-full object-cover object-center"
           >
-            SPORTS
-          </GradientText>
-        </h1>
+            <source src={HERO_DATA.video} type="video/webm" />
+          </video>
+        </div>
 
+        {/* Two Solid Reveal Panels (meet in the centre initially, open on scroll) */}
         <div
-          ref={dividerRef}
+          ref={leftPanelRef}
           aria-hidden="true"
-          className="w-14 sm:w-20 h-px bg-gradient-to-r from-transparent via-[#D7A67E]/75 to-transparent origin-center"
-        />
-
-        <p
-          ref={subtitleRef}
-          className="text-[11px] sm:text-sm md:text-base uppercase tracking-[0.16em] sm:tracking-[0.26em] text-white/75 opacity-80 font-medium max-w-xl leading-relaxed px-2 drop-shadow-[0_4px_14px_rgba(0,0,0,0.75)]"
+          className="absolute left-0 top-0 bottom-0 w-[51%] bg-gradient-to-r from-[#1B0D0B] to-[#2A1512] border-r border-[#B77A53]/30 z-40 pointer-events-none will-change-transform overflow-hidden"
         >
-          {HERO_DATA.heading}
-        </p>
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#D98252]/10 blur-3xl" />
+          <span className="hidden sm:block absolute left-10 top-1/3 text-[#B77A53]/35 text-sm font-light select-none">
+            +
+          </span>
+          <div className="hidden md:grid grid-cols-4 gap-2 absolute left-12 bottom-24 opacity-25">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span key={i} className="w-1 h-1 rounded-full bg-[#B77A53]" />
+            ))}
+          </div>
+        </div>
+        <div
+          ref={rightPanelRef}
+          aria-hidden="true"
+          className="absolute right-0 top-0 bottom-0 w-[51%] bg-gradient-to-l from-[#1B0D0B] to-[#2A1512] border-l border-[#B77A53]/30 z-40 pointer-events-none will-change-transform overflow-hidden"
+        >
+          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#F4A477]/10 blur-3xl" />
+          <span className="hidden sm:block absolute right-10 bottom-1/3 text-[#B77A53]/35 text-sm font-light select-none">
+            +
+          </span>
+          <div className="hidden md:grid grid-cols-4 gap-2 absolute right-12 top-32 opacity-25">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span key={i} className="w-1 h-1 rounded-full bg-[#B77A53]" />
+            ))}
+          </div>
+        </div>
+
+        {/* Curtain Front Layer (Visible while hero begins closed) */}
+        <div
+          ref={curtainOverlayRef}
+          className="absolute inset-0 z-[45] flex flex-col justify-between pt-20 sm:pt-24 pb-8 px-4 sm:px-8 md:px-12 xl:px-16 pointer-events-none"
+        >
+          <div className="w-full max-w-[1680px] mx-auto flex items-center justify-end pt-2 sm:pt-4">
+            <img
+              src="/images/ip-logo-white.png"
+              alt="IPSPORTS"
+              className="h-7 sm:h-9 md:h-11 w-auto object-contain opacity-90"
+            />
+          </div>
+
+          <div className="relative flex flex-col items-center justify-center gap-4 sm:gap-5 my-auto">
+            {/* Subtle Concentric Rings & Copper Halo Behind Split Wordmark */}
+            <div
+              aria-hidden="true"
+              className="absolute w-[250px] sm:w-[390px] md:w-[500px] aspect-square rounded-full border border-[#B77A53]/15 pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute w-[180px] sm:w-[280px] md:w-[360px] aspect-square rounded-full border border-[#D98252]/15 pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute w-[280px] sm:w-[440px] aspect-square rounded-full bg-copper-halo blur-2xl pointer-events-none"
+            />
+
+            <div
+              className="relative flex items-center justify-center font-black uppercase tracking-[-0.04em] leading-none text-[#F7F3EF] select-none"
+              style={{ fontSize: "clamp(2.5rem, 13.5vw, 13rem)" }}
+            >
+              <span ref={leftWordRef} className="inline-block will-change-transform">
+                IP
+              </span>
+              <span
+                ref={rightWordRef}
+                className="inline-block text-[#F4A477] will-change-transform"
+              >
+                SPORTS
+              </span>
+            </div>
+
+            <div className="relative flex items-center gap-3">
+              <span className="w-2 h-2 rounded-full bg-[#D98252] shadow-[0_0_16px_4px_rgba(217,130,82,0.85)]" />
+              <span className="w-16 h-px bg-gradient-to-r from-[#D98252]/60 via-[#B77A53]/30 to-[#F4A477]/60" />
+              <span className="w-2 h-2 rounded-full bg-[#F4A477] shadow-[0_0_16px_4px_rgba(244,164,119,0.85)]" />
+            </div>
+          </div>
+
+          <div className="w-full max-w-[1680px] mx-auto flex items-center justify-center">
+            <span className="w-px h-8 bg-gradient-to-b from-[#F4A477] to-transparent animate-pulse-line" />
+          </div>
+        </div>
+
+        {/* Decorative CircularText in Bottom-Left Corner (Half Visible, Behind Hero Content) */}
+        <div className="absolute bottom-0 left-0 -translate-x-[18%] translate-y-1/2 z-[5] opacity-50 hover:opacity-75 transition-opacity duration-500">
+          <CircularText
+            text="IP SPORTS * BESPOKE TEAMWEAR * CUSTOM KITS * "
+            direction="clockwise"
+            spinDuration={24}
+            onHover="slowDown"
+            hoverTilt={8}
+            size={ringMetrics.size}
+            fontSize={ringMetrics.fontSize}
+            fontWeight={700}
+            color="rgba(247, 243, 239, 0.72)"
+            ring
+            ringColor="rgba(183, 122, 83, 0.42)"
+          />
+        </div>
+
+        {/* Top-Right IP Sports Logo */}
+        <div
+          ref={heroLogoRef}
+          className="relative z-20 w-full max-w-[1680px] mx-auto flex justify-end pt-2 sm:pt-4 pointer-events-none"
+        >
+          <img
+            src="/images/ip-logo-white.png"
+            alt="IPSPORTS"
+            className="h-7 sm:h-9 md:h-11 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
+          />
+        </div>
+
+        <h1 aria-label="IPSPORTS" className="sr-only">
+          IPSPORTS
+        </h1>
       </div>
     </section>
   );

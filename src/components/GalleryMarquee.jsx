@@ -47,17 +47,17 @@ export default function GalleryMarquee() {
     <>
       <section
         ref={gridRef}
-        className="w-full overflow-hidden bg-[#050505] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16"
+        className="w-full overflow-hidden bg-espresso-glow text-[#F7F3EF] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16"
       >
         <div className="w-full max-w-[1680px] mx-auto space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E] block mb-2">
+              <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#F4A477] block mb-2">
                 Kit Showcase
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#F7F3EF]">
                 <GradientText
-                  colors={["#FFFFFF", "#D7A67E", "#FFFFFF"]}
+                  colors={["#F7F3EF", "#F4A477", "#D98252", "#F7F3EF"]}
                   animationSpeed={8}
                   variant="linear"
                   followPointer
@@ -78,15 +78,15 @@ export default function GalleryMarquee() {
                 key={item.src}
                 type="button"
                 onClick={() => setSelected(item)}
-                className="gallery-parallax-card group relative w-[72vw] min-w-[205px] max-w-[260px] md:w-auto md:min-w-0 md:max-w-none shrink-0 snap-center aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#111111] text-left cursor-pointer transition-colors duration-300 hover:border-[#D7A67E]/70"
+                className="gallery-parallax-card group relative w-[72vw] min-w-[205px] max-w-[260px] md:w-auto md:min-w-0 md:max-w-none shrink-0 snap-center aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#2A1512] text-left cursor-pointer transition-colors duration-300 hover:border-[#D98252]/70"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 sm:p-4">
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-bold text-[#D7A67E]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1B0D0B]/90 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3 sm:p-4">
+                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-bold text-[#D98252]">
                     {item.label}
                   </span>
                   <Maximize2 className="w-3.5 h-3.5 text-white/75 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
@@ -99,18 +99,18 @@ export default function GalleryMarquee() {
 
       {selected && (
         <div
-          className="fixed inset-0 z-50 bg-[#050505]/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#1B0D0B]/90 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative max-w-3xl w-full bg-[#111111] border border-white/15 rounded-2xl overflow-hidden"
+            className="relative max-w-3xl w-full bg-[#2A1512] border border-white/15 rounded-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelected(null)}
               aria-label="Close preview"
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[#050505]/80 text-white hover:text-[#D7A67E] transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[#1B0D0B]/80 text-white hover:text-[#D98252] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -122,7 +122,7 @@ export default function GalleryMarquee() {
               />
             </div>
             <div className="p-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#D7A67E]">
+              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#D98252]">
                 {selected.label}
               </span>
               <span className="text-xs text-white/60">{selected.alt}</span>

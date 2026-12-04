@@ -2,7 +2,9 @@ export const SITE_INFO = {
   name: "IPSPORTS",
   tagline: "Athletic Apparel, Redefined.",
   email: "sales@ipsports.uk",
-  phone: "+44 (0)7595 694 893",
+  phone: "+44 7595 694893",
+  phoneHref: "tel:+447595694893",
+  whatsappHref: "https://wa.me/447595694893",
   location: "Manchester, UK",
   socials: [
     { name: "Instagram", href: "http://instagram.com/ipsports.uk" },

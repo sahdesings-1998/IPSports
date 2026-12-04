@@ -45,18 +45,18 @@ export default function FabricTechSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#0B0B0B] text-white py-16 sm:py-24 md:py-28 px-4 sm:px-6 md:px-12 xl:px-16 overflow-hidden border-t border-white/10"
+      className="bg-chocolate-glow text-[#F7F3EF] py-16 sm:py-24 md:py-28 px-4 sm:px-6 md:px-12 xl:px-16 overflow-hidden border-t border-[#B77A53]/20"
     >
       <div className="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Interactive Principles */}
         <div className="lg:col-span-6 space-y-7">
           <div className="space-y-4">
-            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E] block">
+            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#F4A477] block">
               Material Engineering
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight">
               <GradientText
-                colors={["#FFFFFF", "#D7A67E", "#F4D5B8", "#FFFFFF"]}
+                colors={["#F7F3EF", "#F4A477", "#D98252", "#F7F3EF"]}
                 animationSpeed={8}
                 variant="flow"
                 followPointer
@@ -83,11 +83,11 @@ export default function FabricTechSection() {
                   onClick={() => setActivePrinciple(idx)}
                   className={`p-4 rounded-xl text-left border transition-all duration-200 cursor-pointer ${
                     active
-                      ? "bg-[#1B1511] border-[#D7A67E] text-white"
-                      : "bg-[#111111] border-white/10 text-white/70 hover:border-white/30"
+                      ? "bg-[#54271D] border-[#D98252] text-white"
+                      : "bg-[#2A1512] border-white/10 text-white/70 hover:border-white/30"
                   }`}
                 >
-                  <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#D7A67E] block mb-1">
+                  <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#D98252] block mb-1">
                     0{idx + 1}
                   </span>
                   <span className="text-sm font-bold uppercase tracking-wide block">
@@ -98,8 +98,8 @@ export default function FabricTechSection() {
             })}
           </div>
 
-          <div className="p-5 rounded-xl bg-[#111111] border border-white/10 text-sm text-white/85 font-light leading-relaxed">
-            <span className="text-[#D7A67E] font-semibold uppercase tracking-wider text-xs mr-2">
+          <div className="p-5 rounded-xl bg-[#2A1512] border border-white/10 text-sm text-white/85 font-light leading-relaxed">
+            <span className="text-[#D98252] font-semibold uppercase tracking-wider text-xs mr-2">
               {FABRIC_PRINCIPLES[activePrinciple].title}:
             </span>
             {FABRIC_PRINCIPLES[activePrinciple].description}
@@ -108,7 +108,7 @@ export default function FabricTechSection() {
           <div>
             <Link
               href="/fabrics"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-white text-[#050505] text-xs uppercase tracking-[0.2em] font-bold transition-all duration-200 hover:scale-[1.02] hover:bg-[#D7A67E] active:scale-95"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-white text-[#1B0D0B] text-xs uppercase tracking-[0.2em] font-bold transition-all duration-200 hover:scale-[1.02] hover:bg-[#D98252] active:scale-95"
             >
               <span>VIEW OUR FABRICS</span>
               <ArrowRight className="w-4 h-4" />
@@ -119,16 +119,16 @@ export default function FabricTechSection() {
         {/* Right Parallax Layered Imagery */}
         <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end">
           <div className="relative w-full max-w-xl">
-            <div className="aspect-[4/5] w-4/5 ml-auto rounded-2xl overflow-hidden border border-white/10 bg-[#111111]">
+            <div className="aspect-[4/3] w-5/6 ml-auto rounded-2xl overflow-hidden border border-white/10 bg-[#2A1512]">
               <img
                 src="/images/fabric-jacket-snow.jpg"
                 alt="Technical outerwear jacket tested in cold conditions"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
             </div>
             <div
               ref={swatchRef}
-              className="absolute -bottom-4 sm:-bottom-6 left-0 w-1/2 aspect-[3/4] rounded-2xl overflow-hidden border border-[#D7A67E]/50 bg-[#111111] shadow-2xl"
+              className="absolute -bottom-4 sm:-bottom-6 left-0 w-1/2 aspect-[3/4] rounded-2xl overflow-hidden border border-[#D98252]/50 bg-[#2A1512] shadow-2xl"
             >
               <img
                 src="/images/fab-active-flex.jpg"

@@ -13,16 +13,16 @@ const GARMENTS = [
 
 const BASE_COLORS = [
   { name: "Midnight Navy", hex: "#14213D" },
-  { name: "Old Gold", hex: "#D7A67E" },
+  { name: "Old Gold", hex: "#D98252" },
   { name: "Obsidian Black", hex: "#161616" },
   { name: "Club Crimson", hex: "#881337" },
   { name: "Forest Green", hex: "#14532D" },
 ];
 
 const TRIM_COLORS = [
-  { name: "IPSPORTS Gold", hex: "#D7A67E" },
+  { name: "IPSPORTS Gold", hex: "#D98252" },
   { name: "Pure White", hex: "#FFFFFF" },
-  { name: "Jet Black", hex: "#0A0A0A" },
+  { name: "Jet Black", hex: "#1B0D0B" },
   { name: "Amber", hex: "#F59E0B" },
 ];
 
@@ -57,18 +57,18 @@ export default function KitConfigurator3D() {
     view === "front" ? 0 : view === "back" ? 180 : -18;
 
   return (
-    <section className="bg-[#050505] text-white py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16 border-t border-white/10 overflow-hidden">
+    <section className="bg-burnt-gradient text-[#F7F3EF] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16 border-t border-[#B77A53]/20 overflow-hidden">
       <div className="w-full max-w-[1680px] mx-auto space-y-10">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#B77A53]/20 pb-8">
           <div className="space-y-3">
-            <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] font-bold text-[#D7A67E]">
+            <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] font-bold text-[#F4A477]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Interactive 3D Studio</span>
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight">
               <GradientText
-                colors={["#FFFFFF", "#D7A67E", "#FFFFFF"]}
+                colors={["#F7F3EF", "#F4A477", "#D98252", "#F7F3EF"]}
                 animationSpeed={8}
                 variant="linear"
                 followPointer
@@ -88,7 +88,7 @@ export default function KitConfigurator3D() {
           <div
             onMouseMove={handleMouseMove}
             onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-            className="lg:col-span-6 rounded-2xl bg-[#111111] border border-white/10 p-6 sm:p-8 flex flex-col justify-between min-h-[420px] sm:min-h-[500px] relative overflow-hidden"
+            className="lg:col-span-6 rounded-2xl bg-[#2A1512] border border-white/10 p-6 sm:p-8 flex flex-col justify-between min-h-[420px] sm:min-h-[500px] relative overflow-hidden"
             style={{ perspective: "1400px" }}
           >
             {/* Subtle radial glow matching selected base colour */}
@@ -102,11 +102,11 @@ export default function KitConfigurator3D() {
 
             {/* Top View Controls */}
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
-              <span className="px-3 py-1 rounded-lg bg-[#050505]/80 border border-white/15 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#D7A67E]">
+              <span className="px-3 py-1 rounded-lg bg-[#1B0D0B]/80 border border-white/15 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#D98252]">
                 {GARMENTS.find((g) => g.id === config.garment)?.label}
               </span>
 
-              <div className="flex items-center gap-1.5 bg-[#050505]/80 p-1 rounded-lg border border-white/10">
+              <div className="flex items-center gap-1.5 bg-[#1B0D0B]/80 p-1 rounded-lg border border-white/10">
                 {[
                   { id: "front", label: "Front" },
                   { id: "angle", label: "3D" },
@@ -118,7 +118,7 @@ export default function KitConfigurator3D() {
                     onClick={() => setView(v.id)}
                     className={`px-3 py-1 rounded-md text-[11px] uppercase tracking-wider font-semibold transition-colors cursor-pointer ${
                       view === v.id
-                        ? "bg-[#D7A67E] text-[#050505]"
+                        ? "bg-[#D98252] text-[#1B0D0B]"
                         : "text-white/70 hover:text-white"
                     }`}
                   >
@@ -202,7 +202,7 @@ export default function KitConfigurator3D() {
                       <path
                         d="M0 0 L24 0 L24 18 C24 27 12 34 12 34 C12 34 0 27 0 18 Z"
                         fill={config.trim.hex}
-                        stroke="#050505"
+                        stroke="#1B0D0B"
                         strokeWidth="1.5"
                       />
                       <text
@@ -211,7 +211,7 @@ export default function KitConfigurator3D() {
                         textAnchor="middle"
                         fontSize="10"
                         fontWeight="900"
-                        fill={config.trim.hex === "#FFFFFF" ? "#111111" : "#050505"}
+                        fill={config.trim.hex === "#FFFFFF" ? "#2A1512" : "#1B0D0B"}
                       >
                         {(config.crestText || "IP").slice(0, 3).toUpperCase()}
                       </text>
@@ -291,7 +291,7 @@ export default function KitConfigurator3D() {
                     v === "front" ? "angle" : v === "angle" ? "back" : "front"
                   )
                 }
-                className="inline-flex items-center gap-1.5 text-[#D7A67E] font-semibold hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#D98252] font-semibold hover:underline cursor-pointer"
               >
                 <RotateCw className="w-3.5 h-3.5" />
                 <span>Rotate Model</span>
@@ -300,7 +300,7 @@ export default function KitConfigurator3D() {
           </div>
 
           {/* Right: 4-Step Interactive Controls */}
-          <div className="lg:col-span-6 rounded-2xl bg-[#111111] border border-white/10 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-6 rounded-2xl bg-[#2A1512] border border-white/10 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             {/* Step Progress Tabs */}
             <div className="grid grid-cols-4 gap-2">
               {[
@@ -315,11 +315,11 @@ export default function KitConfigurator3D() {
                   onClick={() => setStep(s.n)}
                   className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                     step === s.n
-                      ? "bg-[#1B1511] border-[#D7A67E] text-white"
-                      : "bg-[#050505] border-white/10 text-white/60 hover:border-white/30"
+                      ? "bg-[#54271D] border-[#D98252] text-white"
+                      : "bg-[#1B0D0B] border-white/10 text-white/60 hover:border-white/30"
                   }`}
                 >
-                  <span className="text-[10px] uppercase tracking-widest text-[#D7A67E] block">
+                  <span className="text-[10px] uppercase tracking-widest text-[#D98252] block">
                     0{s.n}
                   </span>
                   <span className="text-xs font-bold block truncate">{s.label}</span>
@@ -344,15 +344,15 @@ export default function KitConfigurator3D() {
                           onClick={() => setConfig((c) => ({ ...c, garment: g.id }))}
                           className={`w-full p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
                             active
-                              ? "bg-[#D7A67E] text-[#050505] border-[#D7A67E]"
-                              : "bg-[#050505] text-white border-white/15 hover:border-[#D7A67E]/60"
+                              ? "bg-[#D98252] text-[#1B0D0B] border-[#D98252]"
+                              : "bg-[#1B0D0B] text-white border-white/15 hover:border-[#D98252]/60"
                           }`}
                         >
                           <div>
                             <p className="text-sm font-bold uppercase">{g.label}</p>
                             <p
                               className={`text-xs mt-0.5 ${
-                                active ? "text-[#050505]/75" : "text-white/60"
+                                active ? "text-[#1B0D0B]/75" : "text-white/60"
                               }`}
                             >
                               {g.desc}
@@ -381,8 +381,8 @@ export default function KitConfigurator3D() {
                           onClick={() => setConfig((c) => ({ ...c, base: col }))}
                           className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
                             active
-                              ? "bg-[#1B1511] border-[#D7A67E]"
-                              : "bg-[#050505] border-white/15 hover:border-white/35"
+                              ? "bg-[#54271D] border-[#D98252]"
+                              : "bg-[#1B0D0B] border-white/15 hover:border-white/35"
                           }`}
                         >
                           <span
@@ -412,8 +412,8 @@ export default function KitConfigurator3D() {
                           onClick={() => setConfig((c) => ({ ...c, trim: col }))}
                           className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
                             active
-                              ? "bg-[#1B1511] border-[#D7A67E]"
-                              : "bg-[#050505] border-white/15 hover:border-white/35"
+                              ? "bg-[#54271D] border-[#D98252]"
+                              : "bg-[#1B0D0B] border-white/15 hover:border-white/35"
                           }`}
                         >
                           <span
@@ -443,8 +443,8 @@ export default function KitConfigurator3D() {
                           onClick={() => setConfig((c) => ({ ...c, collar: cf }))}
                           className={`w-full p-3.5 rounded-xl border text-left text-sm font-semibold transition-all cursor-pointer flex items-center justify-between ${
                             active
-                              ? "bg-[#D7A67E] text-[#050505] border-[#D7A67E]"
-                              : "bg-[#050505] text-white/85 border-white/15 hover:border-[#D7A67E]/60"
+                              ? "bg-[#D98252] text-[#1B0D0B] border-[#D98252]"
+                              : "bg-[#1B0D0B] text-white/85 border-white/15 hover:border-[#D98252]/60"
                           }`}
                         >
                           <span>{cf.label}</span>
@@ -465,7 +465,7 @@ export default function KitConfigurator3D() {
                       onChange={(e) =>
                         setConfig((c) => ({ ...c, crestText: e.target.value }))
                       }
-                      className="w-32 px-4 py-2.5 rounded-lg bg-[#050505] border border-white/15 text-white text-sm uppercase font-bold tracking-widest focus:outline-none focus:border-[#D7A67E]"
+                      className="w-32 px-4 py-2.5 rounded-lg bg-[#1B0D0B] border border-white/15 text-white text-sm uppercase font-bold tracking-widest focus:outline-none focus:border-[#D98252]"
                     />
                   </div>
                 </div>
@@ -488,7 +488,7 @@ export default function KitConfigurator3D() {
                   <button
                     type="button"
                     onClick={() => setStep((s) => Math.min(4, s + 1))}
-                    className="px-4 py-2.5 rounded-lg bg-white text-[#050505] text-xs uppercase tracking-wider font-bold hover:bg-[#D7A67E] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                    className="px-4 py-2.5 rounded-lg bg-white text-[#1B0D0B] text-xs uppercase tracking-wider font-bold hover:bg-[#D98252] transition-colors cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <span>Next</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -508,7 +508,7 @@ export default function KitConfigurator3D() {
                     notes: `3D Kit Spec: ${config.base.name} base, ${config.trim.name} trim, ${config.collar.label}, Crest: ${config.crestText.toUpperCase()}`,
                   })
                 }
-                className="px-5 py-2.5 rounded-lg bg-[#D7A67E] text-[#050505] text-xs uppercase tracking-[0.16em] font-bold hover:bg-[#e5bc9a] transition-colors cursor-pointer inline-flex items-center gap-2"
+                className="px-5 py-2.5 rounded-lg bg-[#D98252] text-[#1B0D0B] text-xs uppercase tracking-[0.16em] font-bold hover:bg-[#F4A477] transition-colors cursor-pointer inline-flex items-center gap-2"
               >
                 <span>Request Free Mockup</span>
                 <ArrowRight className="w-3.5 h-3.5" />
