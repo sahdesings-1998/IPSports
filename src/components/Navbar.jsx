@@ -33,10 +33,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 w-full border-b transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full border-b transition-all duration-300 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#D98252]/50 after:to-transparent ${
         scrolled
-          ? "bg-[#1B0D0B]/95 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
-          : "bg-[#1B0D0B]/85 border-[#B77A53]/20 backdrop-blur-md"
+          ? "bg-gradient-to-r from-[#1B0D0B]/95 via-[#2A1512]/95 to-[#54271D]/85 border-[#B77A53]/30 shadow-lg backdrop-blur-md"
+          : "bg-gradient-to-r from-[#1B0D0B]/88 via-[#2A1512]/88 to-[#54271D]/75 border-[#B77A53]/20 backdrop-blur-md"
       }`}
     >
       <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 md:px-10 xl:px-16 h-16 sm:h-20 flex items-center justify-between gap-4">
