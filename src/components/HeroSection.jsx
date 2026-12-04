@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Play, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { HERO_DATA, SITE_INFO } from "@/data/ipsports";
 import GradientText from "@/components/GradientText";
 
@@ -31,10 +31,8 @@ export default function HeroSection() {
         },
       });
 
-      // Two solid panels open from centre outwards
       tl.to(leftPanelRef.current, { xPercent: -105, ease: "power2.inOut" }, 0)
         .to(rightPanelRef.current, { xPercent: 105, ease: "power2.inOut" }, 0)
-        // Split wordmark parts outward with the panels
         .to(
           leftWordRef.current,
           { x: "-22vw", opacity: 0, ease: "power2.inOut" },
@@ -45,22 +43,16 @@ export default function HeroSection() {
           { x: "22vw", opacity: 0, ease: "power2.inOut" },
           0
         )
-        // Curtain metadata & tagline fade out as panels open
-        .to(
-          curtainOverlayRef.current,
-          { opacity: 0, ease: "power2.out" },
-          0
-        )
-        // Smooth text & card reveal underneath as the panels part
+        .to(curtainOverlayRef.current, { opacity: 0, ease: "power2.out" }, 0)
         .fromTo(
           heroQuoteRef.current,
-          { y: 24, opacity: 0 },
+          { y: 20, opacity: 0 },
           { y: 0, opacity: 1, ease: "power2.out" },
           0.3
         )
         .fromTo(
           heroBottomRef.current,
-          { y: 24, opacity: 0 },
+          { y: 20, opacity: 0 },
           { y: 0, opacity: 1, ease: "power2.out" },
           0.35
         );
@@ -75,20 +67,28 @@ export default function HeroSection() {
   };
 
   return (
-    <section ref={sectionRef} className="relative h-[220vh] w-full bg-[#F7F6F4]">
-      <div className="sticky top-0 min-h-screen w-full bg-[#F7F6F4] text-[#111111] overflow-hidden pt-24 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-8 md:px-12 xl:px-16 flex flex-col justify-between">
-        {/* Authentic IPSPORTS Hero Video Background */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={HERO_DATA.videoPoster}
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
-        >
-          <source src={HERO_DATA.video} type="video/webm" />
-        </video>
+    <section ref={sectionRef} className="relative h-[220vh] w-full bg-[#050505]">
+      <div className="sticky top-0 h-screen min-h-[600px] w-full bg-[#050505] text-white overflow-hidden pt-20 sm:pt-24 pb-6 sm:pb-10 px-4 sm:px-8 md:px-12 xl:px-16 flex flex-col justify-between">
+        {/* Only Visual Background: Full-Bleed Responsive Hero Video */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={HERO_DATA.videoPoster}
+            aria-hidden="true"
+            className="w-full h-full object-cover object-center opacity-85"
+          >
+            <source src={HERO_DATA.video} type="video/webm" />
+          </video>
+          {/* Balanced gradient scrim for crisp text readability without hiding video */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#050505]/70 via-[#050505]/30 to-[#050505]/85"
+          />
+        </div>
+
         {/* Two Solid Reveal Panels (meet in the centre initially, open on scroll) */}
         <div
           ref={leftPanelRef}
@@ -106,13 +106,11 @@ export default function HeroSection() {
           ref={curtainOverlayRef}
           className="absolute inset-0 z-[45] flex flex-col justify-between pt-24 sm:pt-28 pb-8 px-4 sm:px-8 md:px-12 xl:px-16 pointer-events-none"
         >
-          {/* Top Curtain Metadata */}
           <div className="w-full max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[9px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white/60">
             <span>Bespoke Technical Teamwear</span>
             <span className="text-[#D7A67E]">Manchester · Own Factory</span>
           </div>
 
-          {/* Centre Curtain Wordmark & Glowing Seam Dots */}
           <div className="relative flex flex-col items-center justify-center gap-4 sm:gap-5 my-auto">
             <div className="px-3 sm:px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 text-[9px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] font-semibold text-center">
               <GradientText
@@ -146,7 +144,6 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Bottom Curtain Metadata */}
           <div className="w-full max-w-[1680px] mx-auto flex items-center justify-between text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/60">
             <span className="hidden sm:inline">Pantone Sublimation · Free Mockup</span>
             <span className="sm:hidden">Free Club Mockup</span>
@@ -159,14 +156,14 @@ export default function HeroSection() {
           ref={heroQuoteRef}
           className="relative z-20 w-full max-w-[1680px] mx-auto flex items-start justify-between gap-6"
         >
-          <div className="max-w-xs sm:max-w-sm space-y-2.5">
+          <div className="max-w-xs sm:max-w-md space-y-2">
             <span className="block text-2xl font-black text-[#D7A67E] leading-none">
               &ldquo;
             </span>
-            <p className="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-tight leading-snug text-[#111111]">
+            <p className="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-tight leading-snug text-white drop-shadow">
               {HERO_DATA.heading}. Kits built to last, made in our own factory.
             </p>
-            <p className="text-[11px] font-medium text-neutral-500">
+            <p className="text-[11px] font-medium text-white/75">
               IPSPORTS · Manchester, UK
             </p>
           </div>
@@ -177,7 +174,7 @@ export default function HeroSection() {
           >
             <svg
               viewBox="0 0 180 110"
-              className="w-28 md:w-36 lg:w-44 h-auto overflow-visible"
+              className="w-24 md:w-32 lg:w-40 h-auto overflow-visible"
             >
               <defs>
                 <pattern
@@ -192,7 +189,7 @@ export default function HeroSection() {
                     y1="0"
                     x2="0"
                     y2="6"
-                    stroke="#9E6B43"
+                    stroke="#D7A67E"
                     strokeWidth="2.2"
                   />
                 </pattern>
@@ -211,68 +208,40 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Center Stage: Massive Wordmark Behind Athlete Portrait */}
-        <div className="relative w-full max-w-[1680px] mx-auto my-auto flex items-center justify-center py-6 sm:py-0 min-h-[280px] sm:min-h-[460px] lg:min-h-[540px]">
+        {/* Center Stage: Clean Wordmark Over Video (No Overlapping Image) */}
+        <div className="relative z-20 w-full max-w-[1680px] mx-auto my-auto flex flex-col items-center justify-center text-center gap-4 px-2">
           <h1
             aria-label="IPSPORTS"
-            className="relative z-10 w-full text-center font-black uppercase tracking-[-0.04em] leading-[0.82] text-[#D7A67E] select-none pointer-events-none"
-            style={{ fontSize: "clamp(2.75rem, 16vw, 16.5rem)" }}
+            className="w-full text-center font-black uppercase tracking-[-0.04em] leading-[0.84] text-white select-none pointer-events-none drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)]"
+            style={{ fontSize: "clamp(2.75rem, 14vw, 13.5rem)" }}
           >
-            IPSPORTS
+            <span>IP</span>
+            <span className="text-[#D7A67E]">SPORTS</span>
           </h1>
-
-          <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
-            <div className="relative h-[260px] sm:h-[440px] md:h-[520px] lg:h-[600px] aspect-[3/4] flex items-end justify-center">
-              <img
-                src="/images/navy-kit-standing.png"
-                alt="Athlete wearing bespoke navy and gold IPSPORTS teamwear"
-                className="w-full h-full object-contain object-bottom mix-blend-multiply brightness-105 contrast-105"
-                style={{
-                  maskImage:
-                    "radial-gradient(ellipse 70% 88% at 50% 50%, black 55%, transparent 98%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 70% 88% at 50% 50%, black 55%, transparent 98%)",
-                }}
-              />
-            </div>
-          </div>
+          <p className="text-xs sm:text-sm md:text-base text-white/90 font-light max-w-2xl leading-relaxed drop-shadow">
+            {HERO_DATA.subheading}
+          </p>
         </div>
 
-        {/* Bottom Row: Left Showcase Video/Preview Card + Right Dark Club Match Card */}
+        {/* Bottom Row: Left Scroll CTA + Right Dark Club Offer Card */}
         <div
           ref={heroBottomRef}
-          className="relative z-30 w-full max-w-[1680px] mx-auto flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4 pt-4"
+          className="relative z-30 w-full max-w-[1680px] mx-auto flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4 pt-2"
         >
           <button
             type="button"
             onClick={scrollToShowcase}
-            className="group relative w-full sm:w-[240px] md:w-[270px] aspect-[16/9] rounded-xl overflow-hidden border border-black/10 bg-[#111111] shadow-lg cursor-pointer text-left"
+            className="inline-flex items-center justify-center sm:justify-start gap-2.5 px-5 py-3 rounded-lg bg-[#050505]/75 backdrop-blur-md border border-white/20 text-white text-xs uppercase tracking-[0.2em] font-semibold hover:border-[#D7A67E] hover:text-[#D7A67E] transition-colors cursor-pointer"
           >
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster={HERO_DATA.videoPoster}
-              className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
-            >
-              <source src={HERO_DATA.video} type="video/webm" />
-            </video>
-            <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
-              <span className="w-11 h-11 rounded-full bg-[#D7A67E] text-[#050505] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                <Play className="w-4 h-4 fill-current ml-0.5" />
-              </span>
-            </div>
-            <span className="absolute bottom-2.5 left-3 text-[10px] uppercase tracking-[0.2em] font-bold text-white drop-shadow">
-              Explore Kits
-            </span>
+            <span>Explore Kits</span>
+            <ArrowDown className="w-3.5 h-3.5 text-[#D7A67E]" />
           </button>
 
           <Link
             href="/contact"
-            className="group w-full sm:w-[290px] md:w-[320px] rounded-xl bg-[#0A0A0A] text-white p-4 sm:p-5 border border-black/15 shadow-xl hover:border-[#D7A67E] transition-all duration-300"
+            className="group w-full sm:w-[290px] md:w-[320px] rounded-xl bg-[#0A0A0A]/90 backdrop-blur-md text-white p-4 sm:p-5 border border-white/15 shadow-xl hover:border-[#D7A67E] transition-all duration-300"
           >
-            <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center justify-between gap-2 mb-2.5">
               <span className="px-2.5 py-1 rounded-sm bg-[#D7A67E] text-[#050505] text-[10px] uppercase tracking-[0.16em] font-extrabold">
                 Free Mockup
               </span>
@@ -289,7 +258,7 @@ export default function HeroSection() {
               <span>Club Shop</span>
             </div>
 
-            <div className="mt-3 flex items-center justify-between text-[11px] text-white/70">
+            <div className="mt-2.5 flex items-center justify-between text-[11px] text-white/70">
               <span>12-Week Turnaround</span>
               <span className="inline-flex items-center gap-1 text-[#D7A67E] font-semibold group-hover:translate-x-0.5 transition-transform">
                 <span>Enquire</span>
