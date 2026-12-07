@@ -66,7 +66,7 @@ export default function CatalogsSection() {
 
               <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
                 <Link
-                  href={`/catalog?doc=${brochure.id}#pdf-viewer`}
+                  href={`/catalog?doc=${brochure.id}`}
                   className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#2A1512] border border-[#B77A53]/30 text-[#F7F3EF] text-xs uppercase tracking-[0.14em] font-semibold hover:border-[#F4A477] hover:text-[#F4A477] transition-colors"
                 >
                   <Eye className="w-3.5 h-3.5" />
