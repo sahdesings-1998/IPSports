@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Check, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
 
@@ -9,6 +9,10 @@ export default function ShopProductClient({ product }) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [product.slug]);
+
   const handleAdd = () => {
     addItem(product, quantity);
     setAdded(true);
@@ -16,25 +20,25 @@ export default function ShopProductClient({ product }) {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[45] bg-[#1B0D0B]/95 backdrop-blur-md border-t border-[#B77A53]/30 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.45)] sm:static sm:z-auto sm:bg-transparent sm:backdrop-blur-none sm:border-0 sm:p-0 sm:shadow-none">
+    <div className="fixed bottom-0 left-0 right-0 z-[45] bg-white/95 backdrop-blur-md border-t border-[#1B0D0B]/10 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] sm:static sm:z-auto sm:bg-transparent sm:backdrop-blur-none sm:border-0 sm:p-0 sm:shadow-none">
       <div className="max-w-[1680px] mx-auto flex items-center gap-3 sm:gap-4">
-        <div className="inline-flex items-center rounded-lg bg-[#2A1512] border border-[#B77A53]/35 shrink-0">
+        <div className="inline-flex items-center rounded-lg bg-[#F7F3EF] border border-[#1B0D0B]/15 shrink-0">
           <button
             type="button"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             aria-label="Decrease quantity"
-            className="p-3 text-[#F7F3EF]/80 hover:text-[#F4A477] transition-colors cursor-pointer"
+            className="p-3 text-[#1B0D0B]/75 hover:text-[#B77A53] transition-colors cursor-pointer"
           >
             <Minus className="w-4 h-4" />
           </button>
-          <span className="px-3 sm:px-4 text-sm font-bold text-[#F7F3EF] min-w-[2.25rem] sm:min-w-[2.5rem] text-center">
+          <span className="px-3 sm:px-4 text-sm font-bold text-[#1B0D0B] min-w-[2.25rem] sm:min-w-[2.5rem] text-center">
             {quantity}
           </span>
           <button
             type="button"
             onClick={() => setQuantity((q) => q + 1)}
             aria-label="Increase quantity"
-            className="p-3 text-[#F7F3EF]/80 hover:text-[#F4A477] transition-colors cursor-pointer"
+            className="p-3 text-[#1B0D0B]/75 hover:text-[#B77A53] transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
           </button>

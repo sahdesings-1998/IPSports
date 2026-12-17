@@ -28,10 +28,10 @@ export default async function ShopProductPage({ params }) {
 
   return (
     <>
-      <section className="pt-28 sm:pt-36 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-espresso-glow text-[#F7F3EF] border-b border-[#B77A53]/20">
+      <section className="pt-28 sm:pt-36 pb-16 md:pb-24 px-4 sm:px-6 md:px-12 xl:px-16 bg-white text-[#1B0D0B] border-b border-[#1B0D0B]/10">
         <div className="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-5">
-            <div className="aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden border border-[#B77A53]/30 bg-[#2A1512] shadow-2xl">
+            <div className="aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden border border-[#1B0D0B]/10 bg-[#F7F3EF] shadow-lg">
               <img
                 src={product.image}
                 alt={product.name}
@@ -43,17 +43,17 @@ export default async function ShopProductPage({ params }) {
           <div className="lg:col-span-7 space-y-6">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F7F3EF]/70 hover:text-[#F4A477] transition-colors"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#1B0D0B]/65 hover:text-[#B77A53] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Subsbench Shop</span>
             </Link>
 
             <div className="space-y-3">
-              <span className="text-xs uppercase tracking-[0.24em] font-bold text-[#F4A477] block">
+              <span className="text-xs uppercase tracking-[0.24em] font-bold text-[#B77A53] block">
                 {product.style}
               </span>
-              <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight">
+              <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#1B0D0B]">
                 {product.name}
               </h1>
               <p className="text-2xl sm:text-3xl font-black text-[#D98252]">
@@ -61,11 +61,11 @@ export default async function ShopProductPage({ params }) {
               </p>
             </div>
 
-            <p className="text-base sm:text-lg text-[#F7F3EF]/80 font-light leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-[#1B0D0B]/75 font-light leading-relaxed max-w-2xl">
               {product.description}
             </p>
 
-            <ul className="space-y-2.5 pt-2 border-t border-[#B77A53]/20 text-sm text-[#F7F3EF]/85">
+            <ul className="space-y-2.5 pt-2 border-t border-[#1B0D0B]/10 text-sm text-[#1B0D0B]/80">
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-[#D98252] shrink-0" />
                 <span>100% pure new wool knit for cold touchlines</span>
@@ -85,7 +85,7 @@ export default async function ShopProductPage({ params }) {
         </div>
       </section>
 
-      <section className="bg-[#F7F3EF] text-[#2A1512] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
+      <section className="bg-white text-[#1B0D0B] py-16 sm:py-24 px-4 sm:px-6 md:px-12 xl:px-16">
         <div className="w-full max-w-[1680px] mx-auto space-y-8">
           <div className="flex items-center justify-between gap-4 border-b border-black/10 pb-5">
             <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
